@@ -217,7 +217,11 @@ ENV
 wait_ready() {
   printf '  waiting for Amphora'
   for _ in $(seq 1 90); do
-    if curl -fsS "http://127.0.0.1:$PORT/login" >/dev/null 2>&1; then printf '\n'; return 0; fi
+    # Any HTTP answer means Amphora is up — an install behind an HTTPS proxy
+    # rightly refuses plain HTTP (no AMPHORA_ALLOW_INSECURE_HTTP), so a 4xx
+    # counts too. Only "nothing answering yet" (000) keeps waiting.
+    code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 "http://127.0.0.1:$PORT/login" 2>/dev/null || true)"
+    if [[ -n "$code" && "$code" != "000" ]]; then printf '\n'; return 0; fi
     printf '.'; sleep 2
   done
   printf '\n'; return 1
