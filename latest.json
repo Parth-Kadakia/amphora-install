@@ -1,9 +1,65 @@
 {
-  "version": "1.85.1",
-  "image": "registry.amphoracdn.com/amphora:1.85.1",
-  "releasedAt": "2026-11-27",
-  "notes": "More reliable updates",
+  "version": "1.86.1",
+  "image": "registry.amphoracdn.com/amphora:1.86.1",
+  "releasedAt": "2026-12-01",
+  "notes": "Mobile app (preview): your clients order from iPhone and iPad · Your license shows what's included · Ship a Propago order · Drag pictures and PDFs onto a SKU · Portal header no longer covers the shop",
   "releases": [
+    {
+      "version": "1.86.1",
+      "date": "2026-12-01",
+      "entries": [
+        {
+          "title": "Mobile app (preview): your clients order from iPhone and iPad",
+          "items": [
+            "A native app for the people who order through your client portals — in each portal's own logo and colours, with the same products, rules, limits and approvals as the web portal.",
+            "Turn it on in two places: Settings → Mobile app (the whole install), then Customer → Portal → Portal settings → Allow sign-in from the mobile app (each client). Switching either off signs those people out of the app at once.",
+            "Settings → Mobile app shows the address the app uses, which portals allow it and how many people are signed in on it.",
+            "Put the app on the App Store under your own name: Settings → Mobile app → Download the app project gives your developer the app already set to your install, with the setup guide, the App Store text and ready-made screenshots.",
+            "The app needs a license that includes the iOS app; the page says when yours doesn't.",
+            "In the app: shop, cart, checkout with the address book, carrier, PO, accounting unit and the brand's checkout questions; orders with tracking, Order again and Place again; approvals with Approve and Decline; stock, inbound, reports with CSV, invoices with the PDF, saved carts, ship to many, personalised print with the real proof, build-a-kit, people, calendar, notifications, the assistant, direct mail and downloads — each only for whoever may use it on the web.",
+            "Card payments, uploaded artwork and a few setup pages stay on the web for now; the app says so and opens the right page."
+          ]
+        },
+        {
+          "title": "Your license shows what's included",
+          "items": [
+            "Settings → General → License now has an Includes line: Amphora, plus anything added to your license, such as the iOS app.",
+            "When BrandBox adds something to your license (or takes it off), your install picks it up by itself with its next check for new versions — nothing to paste. Press Check now under Updates to get it straight away; it tells you, for example, License updated: now includes iOS app.",
+            "The iOS app signs in only when your license includes it. During the trial it can be tried."
+          ]
+        },
+        {
+          "title": "Ship a Propago order",
+          "items": [
+            "Ship orders for customers who still take their orders in Propago, before they move to Amphora: scan the Propago order number and the order comes up with its ship-to, lines and notes. No catalog or stock is needed here, and none moves.",
+            "The ship method and any third-party account come from the Propago order — Amphora buys exactly that UPS or FedEx label, from Propago's ship-from when the order has one. A method that can't be bought here is refused with a clear message, never swapped for another.",
+            "Print the brand's packing slip, weigh the boxes and buy the label in one press.",
+            "An order billed to a client's UPS account asks once for that account's billing ZIP; it's remembered for every order and customer billed to it.",
+            "Settings → Integrations lists the remembered accounts to edit or remove, and imports them from a CSV or Excel list — with a preview of what's new, changed, unchanged or rejected before anything is saved — or exports them.",
+            "Press Ship it and Propago gets the tracking for every box, the carrier and service, the ship date and the label cost, and the order is closed there. If Propago doesn't take it, Amphora tries again on its own, and Retry sends it now.",
+            "Choose whether Propago sends its own shipping email for the order.",
+            "Labels waiting to ship and today's shipments are listed below, with search by order or tracking number and reprints of the label and slip.",
+            "Owners and admins switch it on under Settings → Integrations → Propago standalone mode; it then appears as a tab in Carrier tools."
+          ]
+        },
+        {
+          "title": "Drag pictures and PDFs onto a SKU",
+          "items": [
+            "Drop several pictures at once on a SKU — drag them in, paste a screenshot, or click to choose. They go on as its images, after the ones it has; the first is the portal thumbnail.",
+            "PDFs dropped on a SKU — spec sheets, artwork, dielines — are kept with it under Images and documents, with who added each and when. View, download or remove them there. Your client's portal never shows them.",
+            "Setting up a draft SKU takes the dock photos and the client's spec sheet in the same place you give it its real code.",
+            "Files are checked by what's inside them, not their name: a renamed program or a damaged file is refused, and each file says why. iPhone HEIC photos are refused with how to send them as JPG."
+          ]
+        },
+        {
+          "title": "Portal header no longer covers the shop",
+          "items": [
+            "Client portals: with the header set to float over the hero, going from the home page to the shop or a category left the header see-through on top of the page. It covered the Categories list and the page title, so All products couldn't be clicked. The header now turns back into a normal bar as soon as you leave the home page.",
+            "Client portals: panels that stay in view while you scroll (the order summary at checkout, report filters, the buy box) now always sit just below the header, however tall the logo and menu make it."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.85.1",
       "date": "2026-11-27",
@@ -152,20 +208,6 @@
           "items": [
             "Customer → Ordering platform → Connection → Disconnect…: unlink a client from the ordering platform once it's set up — for a brand that has left, or one linked to the wrong company. The card lists what will happen first: the link and the client's own credential go, orders stop coming in, nothing more is sent, and anything still waiting to go out is cancelled. SKUs, stock, orders and people stay.",
             "Which SKU is which ordering platform part is kept so a reconnect picks up without importing again — or tick Also forget to clear it. Connecting again starts at Not live yet, so nothing old is sent."
-          ]
-        }
-      ]
-    },
-    {
-      "version": "1.78.0",
-      "date": "2026-11-17",
-      "entries": [
-        {
-          "title": "Pace: Staging and Live connected side by side, each customer's Pace ID checked against both; sign-in photos can show the whole image",
-          "items": [
-            "Settings → Integrations → Pace: connect Pace Staging and Pace Live side by side — each with its own address, username and password (stored encrypted) and its own Connect & check. Nothing is written to Pace yet; monthly billing jobs come next and will run against whichever one you pick.",
-            "Sign-in page photo fit (Design studio → Sign-in): Fill, as before, or Show whole image — the whole picture with nothing cropped, the page colour around it. For logos and artwork that mustn't be cut off.",
-            "Customer → Billing → Pace: the customer's Pace customer ID. Saving checks it in every connected Pace and shows the customer's name there, or says it isn't found, so a typo shows straight away."
           ]
         }
       ]
