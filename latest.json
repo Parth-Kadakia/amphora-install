@@ -1,9 +1,22 @@
 {
-  "version": "1.87.0",
-  "image": "registry.amphoracdn.com/amphora:1.87.0",
+  "version": "1.87.1",
+  "image": "registry.amphoracdn.com/amphora:1.87.1",
   "releasedAt": "2026-12-02",
-  "notes": "Dock appointments: its own page, a calendar, and a TV board for the dock",
+  "notes": "Fixed: Update could fail with \"no basic auth credentials\"",
   "releases": [
+    {
+      "version": "1.87.1",
+      "date": "2026-12-02",
+      "entries": [
+        {
+          "title": "Fixed: Update could fail with \"no basic auth credentials\"",
+          "items": [
+            "On installs that download with their license, Update could fail with \"pull access denied … no basic auth credentials\": depending on the license key's length, the login never reached the download service. That happened after BrandBox changed what a license includes.",
+            "The updater now always sends the login. An install already showing the error needs the updater refreshed once on its server (install.sh update); after that, Update works from Settings again."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.87.0",
       "date": "2026-12-02",
@@ -179,29 +192,6 @@
             "Handwritten note, on the left of the designer, lays out Salutation, Body, Closing and a small card number in one click, in the library's handwriting font. The type is sized from the font itself, so the note fills the card the same way whichever handwriting font you use.",
             "Justified text: a fourth alignment button. Every line runs edge to edge; a paragraph's last line stays left.",
             "Lists with FirstLine, Body, LastLine and FileName columns (what mail houses send) match the note's fields on their own."
-          ]
-        }
-      ]
-    },
-    {
-      "version": "1.80.0",
-      "date": "2026-11-20",
-      "entries": [
-        {
-          "title": "5 × 7 cards, bigger build-a-kits, and a way back from Order placed in Reader view",
-          "items": [
-            "Print setup: Card 5 × 7 is one of the quick sizes, next to Postcard and Large postcard.",
-            "Kits take up to 500 parts (it was 50), and Buyer picks up to goes to 500. A kit with 54 buyer's-choice parts was refused with only “Invalid input”.",
-            "When a SKU's Save changes is refused, the message names the field and the rule, not just “Invalid input”.",
-            "Order placed: the ways back (See this order, all your orders, go back to the portal) also sit in a sentence of plain links. Safari's Reader view hides the buttons and the portal menu, which left buyers with no way out."
-          ]
-        },
-        {
-          "title": "Print-on-demand orders always ship their printed pieces",
-          "items": [
-            "A piece printed for an order always ships from the packing area, even if its pick record was lost. Before, an order whose cards were all printed could refuse to ship with “Reserved stock is missing from the shelves”.",
-            "Pick screen: Fix on a printed piece's stop is refused instead of quietly dropping it. The piece went straight into packing, so there's no shelf to send it back to. For the wrong piece, cancel its print job or change the line.",
-            "When stock really is missing at shipping, the message names the SKU, the lot and how many units."
           ]
         }
       ]
