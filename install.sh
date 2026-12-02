@@ -214,13 +214,32 @@ ENV
   fi
 }
 
+# AMPHORA_PORT is a port (3000) or host:port (127.0.0.1:3000 — only the
+# server itself, for a proxy in front). The address this script checks, and
+# the one it tells people to open.
+port_setting() { local p; p="$(get_kv "$DIR/.env" AMPHORA_PORT)"; printf '%s' "${p:-$PORT}"; }
+local_url() {
+  local p host; p="$(port_setting)"
+  if [[ "$p" == *:* ]]; then host="${p%:*}"; [[ "$host" == "0.0.0.0" || -z "$host" ]] && host="127.0.0.1"; printf 'http://%s:%s' "$host" "${p##*:}"
+  else printf 'http://127.0.0.1:%s' "$p"; fi
+}
+open_url() {
+  local p; p="$(port_setting)"
+  case "$p" in
+    127.0.0.1:*|localhost:*|\[::1\]:*) printf 'your web address (Settings → General; it is behind your proxy)';;
+    0.0.0.0:*) printf 'http://%s:%s' "$(lan_ip)" "${p##*:}";;
+    *:*) printf 'http://%s:%s' "${p%:*}" "${p##*:}";;
+    *) printf 'http://%s:%s' "$(lan_ip)" "$p";;
+  esac
+}
+
 wait_ready() {
   printf '  waiting for Amphora'
   for _ in $(seq 1 90); do
     # Any HTTP answer means Amphora is up — an install behind an HTTPS proxy
     # rightly refuses plain HTTP (no AMPHORA_ALLOW_INSECURE_HTTP), so a 4xx
     # counts too. Only "nothing answering yet" (000) keeps waiting.
-    code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 "http://127.0.0.1:$PORT/login" 2>/dev/null || true)"
+    code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 "$(local_url)/login" 2>/dev/null || true)"
     if [[ -n "$code" && "$code" != "000" ]]; then printf '\n'; return 0; fi
     printf '.'; sleep 2
   done
@@ -243,7 +262,7 @@ case "$cmd" in
     cd "$DIR" 2>/dev/null || die "No install at $DIR."
     say "Pulling the newest Amphora"; registry_login; set_tag latest; write_compose
     docker compose pull; docker compose up -d --remove-orphans
-    wait_ready && ok "Updated. Open http://$(lan_ip):$PORT" ;;
+    wait_ready && ok "Updated. Open $(open_url)" ;;
   use)
     # Any published version, e.g. going back: install.sh use 1.47.1
     cd "$DIR" 2>/dev/null || die "No install at $DIR."
@@ -252,7 +271,7 @@ case "$cmd" in
     say "Switching Amphora to $ver"; registry_login; set_tag "$ver"
     docker compose pull amphora || die "Couldn't download version $ver."
     docker compose up -d amphora
-    wait_ready && ok "Amphora is on $ver. Open http://$(lan_ip):$PORT" ;;
+    wait_ready && ok "Amphora is on $ver. Open $(open_url)" ;;
   status)
     cd "$DIR" 2>/dev/null || die "No install at $DIR."; docker compose ps ;;
   "")
@@ -268,14 +287,14 @@ case "$cmd" in
       ok "Amphora is running"
       if (( was_installed )); then
         printf '\n\033[1mDone.\033[0m Amphora is on the newest version with the new license; data and settings are unchanged.\n'
-        printf 'Check Settings → General (License and Updates) at http://%s:%s. Previous settings: %s\n\n' "$(lan_ip)" "$PORT" "$BACKUP"
+        printf 'Check Settings → General (License and Updates) at %s. Previous settings: %s\n\n' "$(open_url)" "$BACKUP"
       else
-        printf '\n\033[1mOpen http://%s:%s\033[0m and create the owner account.\n' "$(lan_ip)" "$PORT"
+        printf '\n\033[1mOpen %s\033[0m and create the owner account.\n' "$(open_url)"
         printf 'The license is already activated. Phones and scanners on the same network use the same address.\n'
         printf 'Updates: Settings → General → Update. Back up the amphora-data Docker volume.\n\n'
       fi
     else
-      die "Amphora started but isn't answering on port $PORT yet. Check: cd $DIR && docker compose logs amphora"
+      die "Amphora started but isn't answering at $(local_url) yet. Check: cd $DIR && docker compose logs amphora"
     fi ;;
 esac
 }
