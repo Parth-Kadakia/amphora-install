@@ -1,9 +1,23 @@
 {
-  "version": "1.87.1",
-  "image": "registry.amphoracdn.com/amphora:1.87.1",
+  "version": "1.87.2",
+  "image": "registry.amphoracdn.com/amphora:1.87.2",
   "releasedAt": "2026-12-02",
-  "notes": "Fixed: Update could fail with \"no basic auth credentials\"",
+  "notes": "Ship a Propago order works for any Propago company",
   "releases": [
+    {
+      "version": "1.87.2",
+      "date": "2026-12-02",
+      "entries": [
+        {
+          "title": "Ship a Propago order works for any Propago company",
+          "items": [
+            "Standalone mode no longer asks you to link a company to a customer first. Any order on your connected Propago account opens, is labelled and shipped, and the tracking goes back to Propago.",
+            "A company that is a customer here shows under that customer's name; any other shows under its Propago name, on the screen, the Shipped list and the packing slip.",
+            "When the same order number exists at two companies, you pick whose order it is."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.87.1",
       "date": "2026-12-02",
@@ -177,21 +191,6 @@
             "Image generation (Settings → Integrations): OpenAI or Gemini, its own key and model, separate from the AI assistant.",
             "Print designer: a text box that takes more than one line has a multi-line Example — Enter starts a new line, so a closing like “With love,” over the team name looks on the canvas the way it prints.",
             "Portal users → Add a person: Power buyer sits on its own line, so the fields line up."
-          ]
-        }
-      ]
-    },
-    {
-      "version": "1.81.0",
-      "date": "2026-11-20",
-      "entries": [
-        {
-          "title": "Handwritten notes: your handwriting font, salutation, body and closing, justified",
-          "items": [
-            "Add a font, in the designer under the font list: drop in a licensed TTF or OTF handwriting font. For every client makes it a house font any brand can use.",
-            "Handwritten note, on the left of the designer, lays out Salutation, Body, Closing and a small card number in one click, in the library's handwriting font. The type is sized from the font itself, so the note fills the card the same way whichever handwriting font you use.",
-            "Justified text: a fourth alignment button. Every line runs edge to edge; a paragraph's last line stays left.",
-            "Lists with FirstLine, Body, LastLine and FileName columns (what mail houses send) match the note's fields on their own."
           ]
         }
       ]
