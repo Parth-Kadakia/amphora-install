@@ -1,9 +1,23 @@
 {
-  "version": "1.87.3",
-  "image": "registry.amphoracdn.com/amphora:1.87.3",
+  "version": "1.88.0",
+  "image": "registry.amphoracdn.com/amphora:1.88.0",
   "releasedAt": "2026-12-03",
-  "notes": "See why Propago turned a shipment down",
+  "notes": "The app shows categories like the web, and fair market value for international orders",
   "releases": [
+    {
+      "version": "1.88.0",
+      "date": "2026-12-03",
+      "entries": [
+        {
+          "title": "The app shows categories like the web, and fair market value for international orders",
+          "items": [
+            "The app's home now matches the web portal's, section for section: the hero, Shop by category with its pictures, Featured, New arrivals and Your recent orders, in the order and with the titles set in Design studio, and only what the person's user group may see. Tapping a category shows its sub-categories first, then its products. No app update is needed.",
+            "New in Design studio → Catalog: \"A parent category lists only its own products\". Turn it on and a parent category shows its sub-categories and only the products filed on the parent itself, instead of every product below it. It applies on the web and in the app.",
+            "New in Design studio → Cart & checkout: \"Ask for fair market value on international orders\". When an order ships outside the US, the buyer enters what one of each product is worth, in US dollars, for customs. A fair market value set on the SKU fills the box first. It works on the web, in the app and through the portal API, and the values show on the order page."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.87.3",
       "date": "2026-12-03",
@@ -170,20 +184,6 @@
           "items": [
             "A build-your-own kit's max picks is a ceiling: “Pick up to 4” takes one to four, not exactly four.",
             "A buyer's-choice part in shades takes several shades (+ Add another…), each one a pick — two lip oils in different colours. Max picks can count those shades."
-          ]
-        }
-      ]
-    },
-    {
-      "version": "1.83.0",
-      "date": "2026-11-23",
-      "entries": [
-        {
-          "title": "Kits: printed cards ask for their details, parts in options pick an option",
-          "items": [
-            "A kit with a print-on-demand part (a handwritten card) asks for the card's details on the kit's page, with a live proof; Add to cart waits for them, and they go to the card's print job.",
-            "A printed part never makes a kit out of stock or Waiting on parts — it's made for the order.",
-            "A kit part that comes in options (shades, sizes) shows in stock when any option has stock, and the buyer picks which option goes in — that option is what's picked and shipped."
           ]
         }
       ]
