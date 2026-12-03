@@ -1,9 +1,22 @@
 {
-  "version": "1.87.2",
-  "image": "registry.amphoracdn.com/amphora:1.87.2",
-  "releasedAt": "2026-12-02",
-  "notes": "Ship a Propago order works for any Propago company",
+  "version": "1.87.3",
+  "image": "registry.amphoracdn.com/amphora:1.87.3",
+  "releasedAt": "2026-12-03",
+  "notes": "See why Propago turned a shipment down",
   "releases": [
+    {
+      "version": "1.87.3",
+      "date": "2026-12-03",
+      "entries": [
+        {
+          "title": "See why Propago turned a shipment down",
+          "items": [
+            "When Propago won't take the tracking for an order, Ship a Propago order now shows Propago's actual reason (for example a line, quantity or order status problem) instead of \"See results for detailed error information\".",
+            "Press Retry on an order that failed before this update to see the reason."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.87.2",
       "date": "2026-12-02",
@@ -171,26 +184,6 @@
             "A kit with a print-on-demand part (a handwritten card) asks for the card's details on the kit's page, with a live proof; Add to cart waits for them, and they go to the card's print job.",
             "A printed part never makes a kit out of stock or Waiting on parts — it's made for the order.",
             "A kit part that comes in options (shades, sizes) shows in stock when any option has stock, and the buyer picks which option goes in — that option is what's picked and shipped."
-          ]
-        }
-      ]
-    },
-    {
-      "version": "1.82.0",
-      "date": "2026-11-21",
-      "entries": [
-        {
-          "title": "Fonts in one place, logos from brand guidelines, guides kept for next time, category pictures, two-line examples",
-          "items": [
-            "Settings → Fonts: every font — house and per client — in one list, each drawn in its own face, with what uses it. Rename, move between every client and one client, mark the licence as covering websites, delete what nothing uses.",
-            "The same font file uploaded again is the same font — in Settings, the print designer or the portal studio — never a second copy. Copies already there show as one warning with Merge into one; designs and portals using a copy switch to the one kept.",
-            "House fonts cleared for websites can be used in any client's portal.",
-            "Brand guidelines: the logos in the PDF are found and cut out — a PNG with the background cleared (Use as portal logo) and the guide's page cropped to the logo as a vector PDF for print. Logos on dark panels come out as the light version.",
-            "Brand guidelines are kept per client: the studio opens on the last one, the same PDF again isn't read twice, and an AI theme already asked for comes back without asking the AI again.",
-            "Category pictures (a category → Make a picture): a name tile set exactly in the portal's font and colours, a picture drawn by AI from the brand, the category and the products in it, or the client's own picture improved. Keep one as the portal's style and later categories follow it — on their own, if you switch that on.",
-            "Image generation (Settings → Integrations): OpenAI or Gemini, its own key and model, separate from the AI assistant.",
-            "Print designer: a text box that takes more than one line has a multi-line Example — Enter starts a new line, so a closing like “With love,” over the team name looks on the canvas the way it prints.",
-            "Portal users → Add a person: Power buyer sits on its own line, so the fields line up."
           ]
         }
       ]
