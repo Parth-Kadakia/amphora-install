@@ -1,9 +1,30 @@
 {
-  "version": "1.88.0",
-  "image": "registry.amphoracdn.com/amphora:1.88.0",
-  "releasedAt": "2026-12-03",
-  "notes": "The app shows categories like the web, and fair market value for international orders",
+  "version": "1.89.0",
+  "image": "registry.amphoracdn.com/amphora:1.89.0",
+  "releasedAt": "2026-12-07",
+  "notes": "More UPS and FedEx services, each with what it means · Type a hex code for any portal color",
   "releases": [
+    {
+      "version": "1.89.0",
+      "date": "2026-12-07",
+      "entries": [
+        {
+          "title": "More UPS and FedEx services, each with what it means",
+          "items": [
+            "New UPS services: Worldwide Express Plus (the earliest scheduled international air) and Express Critical (same day, booked with UPS by phone). New FedEx services: International Priority Express and International First.",
+            "Every UPS and FedEx service now says what it means, for example \"International air, usually 1–3 business days, by end of day.\" Buyers see it under the Service box at checkout, in bulk ship-to-many and in the app. On the customer's Carriers tab, the ? beside each carrier's services lists them all.",
+            "A customer offering every service gets the new ones automatically, except Express Critical, which appears in a portal only when it's ticked on the Carriers tab. Amphora won't rate it or buy a label for it: the warehouse books it with UPS and records the tracking number at the pack station.",
+            "Fixed: FedEx International Priority rates now match a customer's allowed FedEx services (FedEx renamed the service in its system)."
+          ]
+        },
+        {
+          "title": "Type a hex code for any portal color",
+          "items": [
+            "In Design studio → Look, every color now has a box beside its swatch where you can type or paste a hex code, such as #1f6f4a or the short form #2a4. A full code applies as soon as it's in; press Enter or click away to apply a short one, or Escape to leave the color as it was. Tapping the swatch still opens the color picker."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.88.0",
       "date": "2026-12-03",
@@ -171,19 +192,6 @@
             "Kits: How many under each pick, and per shade — two of one fragrance, three of one shade. Each counts as a pick.",
             "Cart: Clear cart empties it (after a yes), beside removing single lines.",
             "Checkout: Arrives by, from the carrier's own transit times for the address, carrier and service — it moves with rush and the service. Needs a connected UPS or FedEx account."
-          ]
-        }
-      ]
-    },
-    {
-      "version": "1.83.1",
-      "date": "2026-11-23",
-      "entries": [
-        {
-          "title": "Kits: pick up to the max, several shades of one part",
-          "items": [
-            "A build-your-own kit's max picks is a ceiling: “Pick up to 4” takes one to four, not exactly four.",
-            "A buyer's-choice part in shades takes several shades (+ Add another…), each one a pick — two lip oils in different colours. Max picks can count those shades."
           ]
         }
       ]
