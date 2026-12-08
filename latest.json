@@ -1,9 +1,47 @@
 {
-  "version": "1.89.0",
-  "image": "registry.amphoracdn.com/amphora:1.89.0",
-  "releasedAt": "2026-12-07",
-  "notes": "More UPS and FedEx services, each with what it means · Type a hex code for any portal color",
+  "version": "1.90.0",
+  "image": "registry.amphoracdn.com/amphora:1.90.0",
+  "releasedAt": "2026-12-08",
+  "notes": "Cartons made of more than one piece · See a carton folded up in 3D, with the art on it · Cartons on an ArtiosCAD dieline: one print-ready file for the whole sheet · A way back from the product builder to the simple print setup",
   "releases": [
+    {
+      "version": "1.90.0",
+      "date": "2026-12-08",
+      "entries": [
+        {
+          "title": "Cartons made of more than one piece",
+          "items": [
+            "A carton that is two or more flat pieces — a wrap in two halves, a tray and a lid — is now one product. In the product builder, under Decorated where, Add a piece on a dieline takes each piece's dieline (ArtiosCAD EPS or a full-size PDF) and makes a piece of that size.",
+            "The buyer uploads one print-ready PDF per piece. Each piece has its own dieline to download, its own check, its own proof with the cuts and folds over the art and its own folded 3D view. The order waits until every piece has a file that fits; a file made for one piece is refused on another.",
+            "The print job has a file per piece: the buyer's art, then that piece's dieline as its own last page for the cutting table."
+          ]
+        },
+        {
+          "title": "See a carton folded up in 3D, with the art on it",
+          "items": [
+            "For packaging on an ArtiosCAD dieline, the buyer's proof now has a Folded up view: the piece in 3D with their art on it. Fold it up plays it folding from flat, the slider stops it anywhere in between, and dragging turns it. The designer's Preview has it too.",
+            "It is a picture for checking where the art lands, not a structural drawing: straight creases fold a quarter turn, slanted ones stay flat. A plain PDF dieline has no folded view."
+          ]
+        },
+        {
+          "title": "Cartons on an ArtiosCAD dieline: one print-ready file for the whole sheet",
+          "items": [
+            "The designer's Dieline section now takes the full-size EPS a structural designer exports from ArtiosCAD. Amphora keeps the cut and crease lines, leaves out the dimensions and notes, and makes the page exactly the blank with 1/8 in of bleed. The letter-size plot PDF that comes with it is not at full size, so it is refused with a message asking for the EPS.",
+            "New: One file for the whole sheet. The client uploads one print-ready PDF for the whole flat piece when they order. It is placed at full size and never scaled, as vector with its colours untouched. Its page must be the piece — the flat size exactly, or with the same bleed on every edge. Any other size is refused and the message says both sizes.",
+            "A file per panel still works, and both can be used on one design. On a Their artwork box, Fit → Full size makes any box take a full-size PDF.",
+            "In the portal the buyer sees the size, the bleed and how far to keep text from cuts and folds, and can Download the dieline as a full-size PDF with Cut and Crease as layers.",
+            "Fixed: on a product with bleed, the dieline on the proof was drawn slightly too large. It now sits exactly on the piece."
+          ]
+        },
+        {
+          "title": "A way back from the product builder to the simple print setup",
+          "items": [
+            "A product's Print tab could switch to the product builder but not back. Now, at the top of the builder, Use the simple print setup returns the product to one printed sheet: size, artwork and design.",
+            "It asks first. What the product is made on, its decorated places and its steps are removed; the artwork you added stays in the customer's files. It is refused while a print job is open on the product — finish or cancel that first."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.89.0",
       "date": "2026-12-07",
@@ -177,21 +215,6 @@
             "Updates now come from Amphora's own download service, so they keep arriving without anyone renewing a separate access token.",
             "Renewing your license is all it takes to keep updates coming: paste the new key under Settings → General.",
             "For IT teams with a firewall allow-list: Amphora now reaches get.amphoracdn.com, registry.amphoracdn.com and pkg-containers.githubusercontent.com."
-          ]
-        }
-      ]
-    },
-    {
-      "version": "1.84.0",
-      "date": "2026-11-24",
-      "entries": [
-        {
-          "title": "Several options at once, quantities in kits, clear cart, arrives by",
-          "items": [
-            "A product in options: Order several options at once — a quantity for each shade or size, all added to the cart in one go.",
-            "Kits: How many under each pick, and per shade — two of one fragrance, three of one shade. Each counts as a pick.",
-            "Cart: Clear cart empties it (after a yes), beside removing single lines.",
-            "Checkout: Arrives by, from the carrier's own transit times for the address, carrier and service — it moves with rush and the service. Needs a connected UPS or FedEx account."
           ]
         }
       ]
