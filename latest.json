@@ -1,9 +1,41 @@
 {
-  "version": "1.90.0",
-  "image": "registry.amphoracdn.com/amphora:1.90.0",
-  "releasedAt": "2026-12-08",
-  "notes": "Cartons made of more than one piece · See a carton folded up in 3D, with the art on it · Cartons on an ArtiosCAD dieline: one print-ready file for the whole sheet · A way back from the product builder to the simple print setup",
+  "version": "1.92.0",
+  "image": "registry.amphoracdn.com/amphora:1.92.0",
+  "releasedAt": "2026-12-09",
+  "notes": "Fees this month shows everything, against a monthly budget",
   "releases": [
+    {
+      "version": "1.92.0",
+      "date": "2026-12-09",
+      "entries": [
+        {
+          "title": "Fees this month shows everything, against a monthly budget",
+          "items": [
+            "Fees this month on the portal now shows the whole month, not only the recorded work: the monthly portal fee, storage, idle-stock surcharges, freight you pass through, one-off charges and credits, the setup fee until it has been invoiced, and what buyers paid by card. Storage is the average of the daily counts so far, so it is marked Estimate while the month is running.",
+            "New: a monthly budget per client (Customer → Billing → Invoicing → Monthly budget). The portal page opens with a bar: spent of the budget, the percentage, what is left, and Under budget, Getting close (from 80%) or Over budget. It also says when the month is on pace to end over.",
+            "The budget is an indicator only. Nothing is held, refused or slowed when it is passed.",
+            "People who see fees get a notification on the portal's bell at 80% and again when the month goes over, once each per month. The Billing tab shows the same standing beside the field.",
+            "API: monthlyBudgetCents on updating a customer."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "1.91.0",
+      "date": "2026-12-09",
+      "entries": [
+        {
+          "title": "Let chosen portal users see this month's fees",
+          "items": [
+            "New tick box on a portal user: Sees fees this month (Customer → Client portal → Users → Manage, and on Add a person). That person's portal gets a Fees this month report: the brand's order, pick, unit, rush, receiving, return and other fees so far this month, each with its quantity, rate and amount, a subtotal per group and a total. Last month is there to compare.",
+            "Only your team can tick it. No role or user group grants it, brand admins don't get it automatically, and nobody on the portal can give it to anyone.",
+            "The figures are the recorded billable work at the rates the invoice will use. Storage, the monthly portal fee, freight and one-off charges are added when the invoice is made, and the page says so.",
+            "API: seesFees on creating and updating a portal user.",
+            "The Users screen is tidier: Power buyer and Sees fees this month are in Manage, with a tag under the person's name; Account and invitation share one Status column; Sign in as is in Manage as Sign in as them."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.90.0",
       "date": "2026-12-08",
@@ -186,35 +218,6 @@
           "items": [
             "Client portals: with the header set to float over the hero, going from the home page to the shop or a category left the header see-through on top of the page. It covered the Categories list and the page title, so All products couldn't be clicked. The header now turns back into a normal bar as soon as you leave the home page.",
             "Client portals: panels that stay in view while you scroll (the order summary at checkout, report filters, the buy box) now always sit just below the header, however tall the logo and menu make it."
-          ]
-        }
-      ]
-    },
-    {
-      "version": "1.85.1",
-      "date": "2026-11-27",
-      "entries": [
-        {
-          "title": "More reliable updates",
-          "items": [
-            "Updates now come from Amphora's own download service, so they keep arriving without anyone renewing a separate access token.",
-            "Renewing your license is all it takes to keep updates coming: paste the new key under Settings → General.",
-            "For IT teams with a firewall allow-list: Amphora now reaches get.amphoracdn.com, registry.amphoracdn.com and pkg-containers.githubusercontent.com.",
-            "Settings → General shows a release's date correctly in every time zone."
-          ]
-        }
-      ]
-    },
-    {
-      "version": "1.85.0",
-      "date": "2026-11-27",
-      "entries": [
-        {
-          "title": "More reliable updates",
-          "items": [
-            "Updates now come from Amphora's own download service, so they keep arriving without anyone renewing a separate access token.",
-            "Renewing your license is all it takes to keep updates coming: paste the new key under Settings → General.",
-            "For IT teams with a firewall allow-list: Amphora now reaches get.amphoracdn.com, registry.amphoracdn.com and pkg-containers.githubusercontent.com."
           ]
         }
       ]
