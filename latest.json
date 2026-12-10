@@ -1,9 +1,36 @@
 {
-  "version": "1.92.0",
-  "image": "registry.amphoracdn.com/amphora:1.92.0",
-  "releasedAt": "2026-12-09",
-  "notes": "Fees this month shows everything, against a monthly budget",
+  "version": "1.93.0",
+  "image": "registry.amphoracdn.com/amphora:1.93.0",
+  "releasedAt": "2026-12-10",
+  "notes": "More than one owner · Returnable or not, set on each SKU",
   "releases": [
+    {
+      "version": "1.93.0",
+      "date": "2026-12-10",
+      "entries": [
+        {
+          "title": "More than one owner",
+          "items": [
+            "An owner can now make other people owners, so losing one account no longer locks you out. Settings → Users: open a person and set Role to Owner, or pick Owner under Add a person.",
+            "While an install has only one owner, the owner sees a notice on Settings → Users asking them to add a second.",
+            "Owners manage each other: change the role back to Admin, reset a password or two-factor, sign out, deactivate. If one owner is locked out, another can reset their password.",
+            "Only a signed-in owner can make or change an owner. Admins can't, API keys can't, and invites and single sign-on never create owners. The last active owner can't be removed.",
+            "An owner must sign in with an email and password. A username + PIN account can't be an owner."
+          ]
+        },
+        {
+          "title": "Returnable or not, set on each SKU",
+          "items": [
+            "New setting on every SKU: When it comes back (SKU → Compliance). Back to stock means it is returnable. Destroy means it is not: whatever comes back, sent back by the customer or undelivered, is received and destroyed, never restocked. Use Destroy for medicines, perishables and products that must stay in controlled conditions.",
+            "A brand sets the default for all its products (Customer → Overview → When products come back). A SKU's own choice wins. Nothing changes for existing products until you set it: everything starts on Back to stock.",
+            "On a return, a not-returnable line is marked Not returnable — destroy. Restock and Quarantine aren't offered for it, and the destruction reason is filled in. It is still received and counted, and still appears on the Certificate of Destruction.",
+            "The rule holds outside the returns desk too: returned stock of a not-returnable product can't be changed to Available, Quarantine or any other status from any screen or the API.",
+            "New return reason: Undeliverable / sent back by the carrier.",
+            "Imports: return_rule on the SKU import and the Customers import. API: returnRule on SKUs and customers."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.92.0",
       "date": "2026-12-09",
@@ -162,62 +189,6 @@
             "Three views: Day (one column per dock door, so you see which door is free when), Week (a calendar), and List. Late trucks stand out, and a line marks the current time.",
             "Click a truck to see its ASNs and brands, then Check in, No show, Complete, Edit (time, door, carrier, notes) or Cancel. A no-show or a cancelled truck can go back on the schedule.",
             "TV board: open it from the page (or go to /dock-board) on the dock's TV. It shows each door (occupied, next truck, free), what's coming up with a countdown, late trucks and today's totals in big type, always dark, and refreshes itself every 30 seconds."
-          ]
-        }
-      ]
-    },
-    {
-      "version": "1.86.1",
-      "date": "2026-12-01",
-      "entries": [
-        {
-          "title": "Mobile app (preview): your clients order from iPhone and iPad",
-          "items": [
-            "A native app for the people who order through your client portals — in each portal's own logo and colours, with the same products, rules, limits and approvals as the web portal.",
-            "Turn it on in two places: Settings → Mobile app (the whole install), then Customer → Portal → Portal settings → Allow sign-in from the mobile app (each client). Switching either off signs those people out of the app at once.",
-            "Settings → Mobile app shows the address the app uses, which portals allow it and how many people are signed in on it.",
-            "Put the app on the App Store under your own name: Settings → Mobile app → Download the app project gives your developer the app already set to your install, with the setup guide, the App Store text and ready-made screenshots.",
-            "The app needs a license that includes the iOS app; the page says when yours doesn't.",
-            "In the app: shop, cart, checkout with the address book, carrier, PO, accounting unit and the brand's checkout questions; orders with tracking, Order again and Place again; approvals with Approve and Decline; stock, inbound, reports with CSV, invoices with the PDF, saved carts, ship to many, personalised print with the real proof, build-a-kit, people, calendar, notifications, the assistant, direct mail and downloads — each only for whoever may use it on the web.",
-            "Card payments, uploaded artwork and a few setup pages stay on the web for now; the app says so and opens the right page."
-          ]
-        },
-        {
-          "title": "Your license shows what's included",
-          "items": [
-            "Settings → General → License now has an Includes line: Amphora, plus anything added to your license, such as the iOS app.",
-            "When BrandBox adds something to your license (or takes it off), your install picks it up by itself with its next check for new versions — nothing to paste. Press Check now under Updates to get it straight away; it tells you, for example, License updated: now includes iOS app.",
-            "The iOS app signs in only when your license includes it. During the trial it can be tried."
-          ]
-        },
-        {
-          "title": "Ship a Propago order",
-          "items": [
-            "Ship orders for customers who still take their orders in Propago, before they move to Amphora: scan the Propago order number and the order comes up with its ship-to, lines and notes. No catalog or stock is needed here, and none moves.",
-            "The ship method and any third-party account come from the Propago order — Amphora buys exactly that UPS or FedEx label, from Propago's ship-from when the order has one. A method that can't be bought here is refused with a clear message, never swapped for another.",
-            "Print the brand's packing slip, weigh the boxes and buy the label in one press.",
-            "An order billed to a client's UPS account asks once for that account's billing ZIP; it's remembered for every order and customer billed to it.",
-            "Settings → Integrations lists the remembered accounts to edit or remove, and imports them from a CSV or Excel list — with a preview of what's new, changed, unchanged or rejected before anything is saved — or exports them.",
-            "Press Ship it and Propago gets the tracking for every box, the carrier and service, the ship date and the label cost, and the order is closed there. If Propago doesn't take it, Amphora tries again on its own, and Retry sends it now.",
-            "Choose whether Propago sends its own shipping email for the order.",
-            "Labels waiting to ship and today's shipments are listed below, with search by order or tracking number and reprints of the label and slip.",
-            "Owners and admins switch it on under Settings → Integrations → Propago standalone mode; it then appears as a tab in Carrier tools."
-          ]
-        },
-        {
-          "title": "Drag pictures and PDFs onto a SKU",
-          "items": [
-            "Drop several pictures at once on a SKU — drag them in, paste a screenshot, or click to choose. They go on as its images, after the ones it has; the first is the portal thumbnail.",
-            "PDFs dropped on a SKU — spec sheets, artwork, dielines — are kept with it under Images and documents, with who added each and when. View, download or remove them there. Your client's portal never shows them.",
-            "Setting up a draft SKU takes the dock photos and the client's spec sheet in the same place you give it its real code.",
-            "Files are checked by what's inside them, not their name: a renamed program or a damaged file is refused, and each file says why. iPhone HEIC photos are refused with how to send them as JPG."
-          ]
-        },
-        {
-          "title": "Portal header no longer covers the shop",
-          "items": [
-            "Client portals: with the header set to float over the hero, going from the home page to the shop or a category left the header see-through on top of the page. It covered the Categories list and the page title, so All products couldn't be clicked. The header now turns back into a normal bar as soon as you leave the home page.",
-            "Client portals: panels that stay in view while you scroll (the order summary at checkout, report filters, the buy box) now always sit just below the header, however tall the logo and menu make it."
           ]
         }
       ]
