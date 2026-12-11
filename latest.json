@@ -1,9 +1,22 @@
 {
-  "version": "1.93.0",
-  "image": "registry.amphoracdn.com/amphora:1.93.0",
-  "releasedAt": "2026-12-10",
-  "notes": "More than one owner · Returnable or not, set on each SKU",
+  "version": "1.93.1",
+  "image": "registry.amphoracdn.com/amphora:1.93.1",
+  "releasedAt": "2026-12-11",
+  "notes": "Longer HS codes and customs descriptions",
   "releases": [
+    {
+      "version": "1.93.1",
+      "date": "2026-12-11",
+      "entries": [
+        {
+          "title": "Longer HS codes and customs descriptions",
+          "items": [
+            "The HS code on a SKU now takes up to 32 characters, so a full ten-digit code written with its dots (3304.99.50.00) is accepted on the SKU screen, in the SKU import and through the API. Before, anything over 12 characters was refused.",
+            "The customs description takes up to 500 characters, up from 200."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.93.0",
       "date": "2026-12-10",
@@ -172,23 +185,6 @@
           "items": [
             "On installs that download with their license, Update could fail with \"pull access denied … no basic auth credentials\": depending on the license key's length, the login never reached the download service. That happened after BrandBox changed what a license includes.",
             "The updater now always sends the login. An install already showing the error needs the updater refreshed once on its server (install.sh update); after that, Update works from Settings again."
-          ]
-        }
-      ]
-    },
-    {
-      "version": "1.87.0",
-      "date": "2026-12-02",
-      "entries": [
-        {
-          "title": "Dock appointments: its own page, a calendar, and a TV board for the dock",
-          "items": [
-            "Fixed: a truck booked while the calendar showed another warehouse went into the first warehouse, so it didn't appear — and its door then showed as taken. Booking now goes to the warehouse you're looking at (you can still pick another), and the calendar jumps to the truck you just booked and highlights it.",
-            "Fixed: in the evening the booking form could start on tomorrow's date. It starts on the day you're looking at, on the warehouse's clock; Log a walk-in starts at the current time.",
-            "Dock appointments is its own menu item now, under Inbound, above Receiving. Old links to Receiving → Appointments land on it.",
-            "Three views: Day (one column per dock door, so you see which door is free when), Week (a calendar), and List. Late trucks stand out, and a line marks the current time.",
-            "Click a truck to see its ASNs and brands, then Check in, No show, Complete, Edit (time, door, carrier, notes) or Cancel. A no-show or a cancelled truck can go back on the schedule.",
-            "TV board: open it from the page (or go to /dock-board) on the dock's TV. It shows each door (occupied, next truck, free), what's coming up with a countdown, late trucks and today's totals in big type, always dark, and refreshes itself every 30 seconds."
           ]
         }
       ]
