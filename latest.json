@@ -1,9 +1,55 @@
 {
-  "version": "1.93.1",
-  "image": "registry.amphoracdn.com/amphora:1.93.1",
+  "version": "1.94.0",
+  "image": "registry.amphoracdn.com/amphora:1.94.0",
   "releasedAt": "2026-12-11",
-  "notes": "Longer HS codes and customs descriptions",
+  "notes": "Remove test SKUs with their history · Hazmat and cage in the locations import · A tidier customer Details form · Categories on a customer's SKU list · Veeva Vault: check a brand's SKUs against their Vault",
   "releases": [
+    {
+      "version": "1.94.0",
+      "date": "2026-12-11",
+      "entries": [
+        {
+          "title": "Remove test SKUs with their history",
+          "items": [
+            "Practice SKUs made to build and show a portal can now be removed even after they have stock, orders or returns. Customers → the customer → SKUs → Remove test SKUs: tick the SKUs, see exactly what goes, type the customer's code, and they are gone.",
+            "Each SKU goes with its stock, movements, orders and returns. An order that also holds other SKUs stays, with those lines. Categories, portal design, users and every SKU you didn't tick are untouched.",
+            "Owners only, and only before the customer has gone live: a Prospect, Onboarding, or an Active customer that has never been invoiced. Anything already invoiced is refused.",
+            "A backup of the database is taken first, and the audit trail records who removed which SKUs."
+          ]
+        },
+        {
+          "title": "Hazmat and cage in the locations import",
+          "items": [
+            "The locations import and export have two new columns, hazmat and cage (yes / no). They mark the location's zone as a hazmat zone or a locked cage, on new zones and existing ones.",
+            "Hazmat and cage belong to the whole zone, so give every location of a zone the same answer. The preview lists the zones that will change, and names any zone whose rows disagree and leaves it as it is."
+          ]
+        },
+        {
+          "title": "A tidier customer Details form",
+          "items": [
+            "Customer → Overview → Details is grouped into Company, Shipping, Lots and returns, Preferred zones and Notes, on one even two-column layout with a short line under each field.",
+            "Preferred zones is now a search box: type to find a zone and pick it, and the chosen zones show as tags you can remove. No more wall of tick boxes in a building with hundreds of zones."
+          ]
+        },
+        {
+          "title": "Categories on a customer's SKU list",
+          "items": [
+            "Customers → the customer → SKUs now shows each SKU's categories under its name, as Parent › Child for nested ones. A SKU in none reads No category, so gaps are easy to spot."
+          ]
+        },
+        {
+          "title": "Veeva Vault: check a brand's SKUs against their Vault",
+          "items": [
+            "Connect a brand's Veeva Vault under Customers → the customer → Veeva Vault with the Vault address and one user name and password. The login is tried before it is saved, and the password is stored encrypted.",
+            "Check SKUs now asks the Vault about every SKU of the brand; Check the Vault on SKU → Compliance asks about one. You get the document's status, version, expiry date and a link to it in the Vault.",
+            "A SKU is matched by its code, or by the Veeva document number you set on it. When the full code isn't in the Vault, the code without its unit or revision ending is tried, and the screen says how each SKU was matched.",
+            "Look up a document shows what the Vault has for a number before a SKU exists, with Create a SKU from it for managers.",
+            "The SKU import has a veeva_doc_number column, to set the document number on many SKUs at once.",
+            "Nothing happens by itself: there is no timer, a check never creates or changes a SKU, and nothing is ever written to the Vault."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.93.1",
       "date": "2026-12-11",
@@ -172,19 +218,6 @@
             "Standalone mode no longer asks you to link a company to a customer first. Any order on your connected Propago account opens, is labelled and shipped, and the tracking goes back to Propago.",
             "A company that is a customer here shows under that customer's name; any other shows under its Propago name, on the screen, the Shipped list and the packing slip.",
             "When the same order number exists at two companies, you pick whose order it is."
-          ]
-        }
-      ]
-    },
-    {
-      "version": "1.87.1",
-      "date": "2026-12-02",
-      "entries": [
-        {
-          "title": "Fixed: Update could fail with \"no basic auth credentials\"",
-          "items": [
-            "On installs that download with their license, Update could fail with \"pull access denied … no basic auth credentials\": depending on the license key's length, the login never reached the download service. That happened after BrandBox changed what a license includes.",
-            "The updater now always sends the login. An install already showing the error needs the updater refreshed once on its server (install.sh update); after that, Update works from Settings again."
           ]
         }
       ]
