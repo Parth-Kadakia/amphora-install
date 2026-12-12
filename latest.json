@@ -1,9 +1,25 @@
 {
-  "version": "1.95.1",
-  "image": "registry.amphoracdn.com/amphora:1.95.1",
+  "version": "1.96.0",
+  "image": "registry.amphoracdn.com/amphora:1.96.0",
   "releasedAt": "2026-12-12",
-  "notes": "API: error codes, cursor paging, safe retries and safe edits · Locations page stays quick in very large zones · A brand's people can connect their own AI assistant · Client API: personalized products, artwork, and a real PDF guide · Start a new customer from one you already have · Resolve: what is off-plan, and the ways out · Copies of a product are flagged · Horizon: the pick queue by truck and distance · Labor and margin · SLA scorecard · Return labels · API: request ids and rate-limit headers · Products that can't go on the same order · Never two of one product by accident · Cancelled orders refund the card by themselves · Transfers can be on the way · The pick queue comes in pages · One lot, whatever the letter case · Move a whole pallet by gun",
+  "notes": "Your own team can ask an AI assistant about the warehouse",
   "releases": [
+    {
+      "version": "1.96.0",
+      "date": "2026-12-12",
+      "entries": [
+        {
+          "title": "Your own team can ask an AI assistant about the warehouse",
+          "items": [
+            "Settings → AI assistants: switch it on, and owners, admins, managers and warehouse leads can connect Claude, ChatGPT or another assistant to Amphora itself.",
+            "They ask in plain words: what's late today, where a SKU is, why an order hasn't shipped, what is running low, what Resolve has open, how a customer did against its SLA.",
+            "Read-only. Each person signs in as themselves and the assistant sees only what their role can open: a warehouse lead's assistant can't read invoices or labor cost.",
+            "The same page lists who has connected what and every question asked, with a Disconnect button. Signing someone out everywhere, a password reset or switching their account off ends their connections too.",
+            "Off until an owner or admin switches it on. The client portal's assistants are separate and stay per customer."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.95.1",
       "date": "2026-12-12",
@@ -382,20 +398,6 @@
           "title": "Type a hex code for any portal color",
           "items": [
             "In Design studio → Look, every color now has a box beside its swatch where you can type or paste a hex code, such as #1f6f4a or the short form #2a4. A full code applies as soon as it's in; press Enter or click away to apply a short one, or Escape to leave the color as it was. Tapping the swatch still opens the color picker."
-          ]
-        }
-      ]
-    },
-    {
-      "version": "1.88.0",
-      "date": "2026-12-03",
-      "entries": [
-        {
-          "title": "The app shows categories like the web, and fair market value for international orders",
-          "items": [
-            "The app's home now matches the web portal's, section for section: the hero, Shop by category with its pictures, Featured, New arrivals and Your recent orders, in the order and with the titles set in Design studio, and only what the person's user group may see. Tapping a category shows its sub-categories first, then its products. No app update is needed.",
-            "New in Design studio → Catalog: \"A parent category lists only its own products\". Turn it on and a parent category shows its sub-categories and only the products filed on the parent itself, instead of every product below it. It applies on the web and in the app.",
-            "New in Design studio → Cart & checkout: \"Ask for fair market value on international orders\". When an order ships outside the US, the buyer enters what one of each product is worth, in US dollars, for customs. A fair market value set on the SKU fills the box first. It works on the web, in the app and through the portal API, and the values show on the order page."
           ]
         }
       ]
