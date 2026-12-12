@@ -1,9 +1,174 @@
 {
-  "version": "1.95.0",
-  "image": "registry.amphoracdn.com/amphora:1.95.0",
-  "releasedAt": "2026-12-11",
-  "notes": "The new-version email says why it is waiting, and can be sent now · See every email and send any of them again · Change many SKUs at once · A clearer Veeva Vault check list",
+  "version": "1.95.1",
+  "image": "registry.amphoracdn.com/amphora:1.95.1",
+  "releasedAt": "2026-12-12",
+  "notes": "API: error codes, cursor paging, safe retries and safe edits · Locations page stays quick in very large zones · A brand's people can connect their own AI assistant · Client API: personalized products, artwork, and a real PDF guide · Start a new customer from one you already have · Resolve: what is off-plan, and the ways out · Copies of a product are flagged · Horizon: the pick queue by truck and distance · Labor and margin · SLA scorecard · Return labels · API: request ids and rate-limit headers · Products that can't go on the same order · Never two of one product by accident · Cancelled orders refund the card by themselves · Transfers can be on the way · The pick queue comes in pages · One lot, whatever the letter case · Move a whole pallet by gun",
   "releases": [
+    {
+      "version": "1.95.1",
+      "date": "2026-12-12",
+      "entries": [
+        {
+          "title": "API: error codes, cursor paging, safe retries and safe edits",
+          "items": [
+            "Every API error now carries a code, one stable word a program can act on, beside the sentence for a person.",
+            "Orders, SKUs, the stock ledger, billable events and the audit trail can be read page by page with a cursor. Nothing is skipped or repeated, and the last cursor collects only what is new next time.",
+            "Idempotency-Key now works on almost every POST, so a retry after a timeout never does the work twice.",
+            "ETag and If-Match on orders, SKUs, customers, ASNs, rate cards and warehouses: a change is refused if someone else changed the record first.",
+            "New: an API changelog at /docs/changelog.",
+            "Nothing changes for an integration that doesn't use these."
+          ]
+        },
+        {
+          "title": "Locations page stays quick in very large zones",
+          "items": [
+            "The Locations table now shows 200 locations at a time, with Show more. Find and sorting still cover the whole zone.",
+            "A zone with more than 3,000 locations is listed a page at a time. Opening one used to build a very large page and could slow everyone else for a moment."
+          ]
+        },
+        {
+          "title": "A brand's people can connect their own AI assistant",
+          "items": [
+            "New: switch on Let people connect their own AI assistant for a customer (Customer → Client portal). People on that portal can then connect Claude, ChatGPT or another assistant and ask about their stock, orders and shipments in plain words.",
+            "The assistant only reads, and only what that person can see on the portal. It cannot place or change anything.",
+            "The person signs in to the portal as usual and presses Allow once. No keys or passwords are copied.",
+            "Every question is listed: for the person under Account → AI assistants, for you on the customer's Client portal tab. Either can disconnect an assistant at once.",
+            "Off for every customer until you switch it on."
+          ]
+        },
+        {
+          "title": "Client API: personalized products, artwork, and a real PDF guide",
+          "items": [
+            "A brand's own system can now list personalized and made-to-order products, read what each one needs (fields, decorated areas, sizes), send artwork, and place the order.",
+            "New: POST /artwork in the client API. The file is checked the same way the store checks a buyer's upload.",
+            "The integration guide downloads as a real PDF with the brand's own address and examples. It now covers personalized products and webhooks.",
+            "An order placed over the API with a personalized line that is missing its details says so in the answer."
+          ]
+        },
+        {
+          "title": "Start a new customer from one you already have",
+          "items": [
+            "Customer → Details has a new card, Start from another customer. Pick a customer and copy its service terms, rate card (shared or its own copy), categories, portal roles, user groups, portal settings and look.",
+            "It shows what each part would do before you copy. People, products, stock, orders, addresses and keys are never copied, and the other customer is never changed."
+          ]
+        },
+        {
+          "title": "Resolve: what is off-plan, and the ways out",
+          "items": [
+            "New page, Resolve. Amphora looks every five minutes for a short pick, a count that disagrees, a short pick face, units waiting to go back, an order past its ship-by, a line whose copy has the stock, a failed return label and a receipt not put away in time. Each becomes one case with the valid ways out.",
+            "Safe options are one press for anyone on the floor. Options with a consequence for the client (ship partial, rush, swap) wait for an owner, admin or manager. Every case keeps a full record.",
+            "Owners and admins can let Amphora take the safe recommended option by itself. Off until switched on.",
+            "Fixed: units re-reserved from another location after a release could drop off the pick route when part of the line was already picked."
+          ]
+        },
+        {
+          "title": "Copies of a product are flagged",
+          "items": [
+            "A SKU made with Duplicate remembers its original. An order or a kit holding both is flagged, on the order page, the kit page and the pick screen, so the customer isn't sent the product twice.",
+            "An order line with no stock, whose copy has some, gets a one-click fix on the order page: swap to the copy, or remove the line when the copy is already on the order.",
+            "Duplicating a SKU that has expired lots now says you don't need a new SKU for that, and points to the lots.",
+            "Kits learned from an ordering platform no longer pick up a copy of a part they already have."
+          ]
+        },
+        {
+          "title": "Horizon: the pick queue by truck and distance",
+          "items": [
+            "A new switch on Settings → General → Picking, off unless you turn it on. With it, orders due the same day are picked in the order the trucks leave, farthest destination first.",
+            "Set when carriers pick up, and a different time for any one carrier. The queue shows \"leaves today by 4:00 pm\" or \"missed today's pickup\" under each ship-by date, with about how many days the order spends in transit.",
+            "Turn it off and the queue is exactly as before."
+          ]
+        },
+        {
+          "title": "Labor and margin",
+          "items": [
+            "Reports → Labor and margin shows the floor hours each client took in a month, what they cost at one blended hourly rate, and what is left of their handling fees after labor. A client in red costs more in floor time than their fees bring in.",
+            "Nothing to fill in: hours are worked out from the scans the floor already makes. A gap of more than 15 minutes is not counted as work.",
+            "By task and by person: hours, units and units an hour. Owners and admins only."
+          ]
+        },
+        {
+          "title": "SLA scorecard",
+          "items": [
+            "Reports → SLA scorecard shows, per client for a month, how many orders shipped by their ship-by date and how many receipts were put away in time. Click a client to see what missed and what is still open.",
+            "Two new settings on a customer's Details tab: Put away within (hours), counted on working days only, and On-time target (%). A month below target shows red.",
+            "Anything late and still open is called out at the top of the scorecard. Download CSV gives the month as a file to send a client."
+          ]
+        },
+        {
+          "title": "Return labels",
+          "items": [
+            "Tick Send a return label with every order on a product (SKU → Compliance). Any order holding it gets a return label made beside its shipping label, on the same carrier, saved on the order. Print it at the pack station with the shipping label.",
+            "Inventory → Returns → Return labels lists every one. Search by tracking number, order, customer or product to find what a box on the dock belongs to.",
+            "A return label costs nothing until the carrier scans it. When it is used, its freight goes on the client's next invoice as its own line, at carrier cost plus the client's freight markup, if the client is billed for freight.",
+            "It's here — receive opens the return for that box, ready to inspect and put back in stock or destroy.",
+            "A shipping system that can't make return labels says so on the order; type in a tracking number made elsewhere instead."
+          ]
+        },
+        {
+          "title": "API: request ids and rate-limit headers",
+          "items": [
+            "Every answer carries an X-Request-Id. Send your own and it comes back unchanged. Quote it when reporting a problem.",
+            "API answers say what is left of your allowance: RateLimit-Limit, RateLimit-Remaining and RateLimit-Reset. A 429 also has code: \"rate_limited\" in its body."
+          ]
+        },
+        {
+          "title": "Products that can't go on the same order",
+          "items": [
+            "A SKU's Pricing & limits tab has a new card, Can't be ordered with. List the products that must never share an order with it, with an optional reason. Set it on either product and it holds both ways.",
+            "An order with both is stopped at the portal checkout, when staff key or edit an order, over the API, in imports and in changes to many orders. The message names both products and the reason.",
+            "A kit counts as its parts.",
+            "Orders from Shopify or an ordering platform still come in; the order page shows a warning so someone can fix it before it ships."
+          ]
+        },
+        {
+          "title": "Never two of one product by accident",
+          "items": [
+            "Swapping a product on many orders: where an order already has the replacement, the old product is now taken off instead of the quantities being added together. The preview says how many orders that is and lets you choose Keep both if you mean it.",
+            "Adding a product to many orders leaves alone the orders that already have it, unless you choose Add to them as well.",
+            "Fix order → Add an item: if the product is already on the order, on its own or inside a kit, it says so (“already on this order ×1, from kit WELCOME”) and asks before adding more."
+          ]
+        },
+        {
+          "title": "Cancelled orders refund the card by themselves",
+          "items": [
+            "Cancelling an order that was paid by card now gives the full amount back straight away. Before, someone had to press Refund on the order.",
+            "If the refund doesn't go through, the order still shows Cancelled — refund, so it can be done by hand.",
+            "To keep refunds manual, untick Refund the card when an order is cancelled under Settings → Integrations → Card payments."
+          ]
+        },
+        {
+          "title": "Transfers can be on the way",
+          "items": [
+            "Upkeep → Transfers has a second button: Send — receive on arrival. Use it when the other building is a drive away. The stock leaves its shelf now, gets a code (TR-000001) and shows under On the way.",
+            "Stock on the way can't be reserved or picked, and its orders keep waiting. When it arrives, the receiving building scans where it lands and presses Receive; the orders then go to the pick queue.",
+            "It didn't leave puts a sent transfer back on the shelf it came from.",
+            "Move now works as before, for buildings next door."
+          ]
+        },
+        {
+          "title": "The pick queue comes in pages",
+          "items": [
+            "A long pick queue now shows 100 orders at a time, most urgent first, with Previous and Next under the list. Before, it showed the first 200 and the rest could only be reached by filtering.",
+            "Counts, filters and Pick in batches still cover the whole queue."
+          ]
+        },
+        {
+          "title": "One lot, whatever the letter case",
+          "items": [
+            "Lot L26288 and lot l26288 are now the same lot everywhere: adding a lot by hand, importing lots, and merging a dock-made draft into its real SKU. Receiving already worked this way.",
+            "The help pages for placing, picking and packing orders now list the right roles (manager, Pick & pack and PPD lead were missing)."
+          ]
+        },
+        {
+          "title": "Move a whole pallet by gun",
+          "items": [
+            "Scan mode → Move: scan a pallet's or carton's plate, scan where it's going, and press Move pallet (or scan the location again). Everything on the plate goes with it. Before, the gun always asked for an item and moved one product off the plate.",
+            "To move only some of what's on a plate, scan the item after the plate, as before.",
+            "Scan mode's own Receive, Move, Adjust and Status now behave like the pick and count stations when the Wi-Fi drops: a scan that got no answer is never booked twice when you do it again, and where offline scanning is switched on for everything, it is saved on the scanner and sent when the connection is back."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.95.0",
       "date": "2026-12-11",
@@ -231,19 +396,6 @@
             "The app's home now matches the web portal's, section for section: the hero, Shop by category with its pictures, Featured, New arrivals and Your recent orders, in the order and with the titles set in Design studio, and only what the person's user group may see. Tapping a category shows its sub-categories first, then its products. No app update is needed.",
             "New in Design studio → Catalog: \"A parent category lists only its own products\". Turn it on and a parent category shows its sub-categories and only the products filed on the parent itself, instead of every product below it. It applies on the web and in the app.",
             "New in Design studio → Cart & checkout: \"Ask for fair market value on international orders\". When an order ships outside the US, the buyer enters what one of each product is worth, in US dollars, for customs. A fair market value set on the SKU fills the box first. It works on the web, in the app and through the portal API, and the values show on the order page."
-          ]
-        }
-      ]
-    },
-    {
-      "version": "1.87.3",
-      "date": "2026-12-03",
-      "entries": [
-        {
-          "title": "See why Propago turned a shipment down",
-          "items": [
-            "When Propago won't take the tracking for an order, Ship a Propago order now shows Propago's actual reason (for example a line, quantity or order status problem) instead of \"See results for detailed error information\".",
-            "Press Retry on an order that failed before this update to see the reason."
           ]
         }
       ]
