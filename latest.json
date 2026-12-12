@@ -1,9 +1,49 @@
 {
-  "version": "1.94.0",
-  "image": "registry.amphoracdn.com/amphora:1.94.0",
+  "version": "1.95.0",
+  "image": "registry.amphoracdn.com/amphora:1.95.0",
   "releasedAt": "2026-12-11",
-  "notes": "Remove test SKUs with their history · Hazmat and cage in the locations import · A tidier customer Details form · Categories on a customer's SKU list · Veeva Vault: check a brand's SKUs against their Vault",
+  "notes": "The new-version email says why it is waiting, and can be sent now · See every email and send any of them again · Change many SKUs at once · A clearer Veeva Vault check list",
   "releases": [
+    {
+      "version": "1.95.0",
+      "date": "2026-12-11",
+      "entries": [
+        {
+          "title": "The new-version email says why it is waiting, and can be sent now",
+          "items": [
+            "When the email for a new version hasn't gone out, Settings → General → Updates now says so and gives the reason, such as server errors since the update, with the time it last looked.",
+            "Send it to all now sends it straight away. It still goes out only once.",
+            "A rough patch right after an update no longer holds the email back for the whole day: only the last half hour counts.",
+            "If a version never got its email before the next update came, the next email covers both."
+          ]
+        },
+        {
+          "title": "See every email and send any of them again",
+          "items": [
+            "Customers → the brand → Sent emails lists every email written for that brand's people: order confirmations, approvals, shipping notices, invitations. Reports → Email has the same list for everyone.",
+            "Search by address, name, subject or order number, and filter by kind of email or status. Click a subject to read the email as it was written, with when it went, how many tries it took and what the mail provider answered.",
+            "Resend on any row sends the same email again, also to a different address if you change it. The first one stays in the list. An order's Emails section has Resend on every line too.",
+            "An email the provider refuses is now retried 12 times over about 20 hours instead of 6 times in half an hour, so a provider that is down for an afternoon loses nothing. Emails waiting when the server restarts go out when it is back."
+          ]
+        },
+        {
+          "title": "Change many SKUs at once",
+          "items": [
+            "Customers → the customer → SKUs has a tick box on every row. Tick some, or the whole page, and a bar at the foot sets them all to Active, Draft or Discontinued in one go.",
+            "When the filters match more SKUs than the page shows, Tick all that match takes every one of them. Filter by status, type, category or a search first, then tick.",
+            "Before a customer has gone live, the same bar has Remove with history for practice SKUs, and Remove test SKUs now sits above the list instead of at its foot. Admins can use it as well as owners.",
+            "The SKU list is a table whose column headings sort, and the buttons above it are grouped: filters and New SKU on top, then Import, then Tools."
+          ]
+        },
+        {
+          "title": "A clearer Veeva Vault check list",
+          "items": [
+            "On a customer's Veeva Vault page, a Vault status stays on one line, SKUs the Vault doesn't have show a plain Not in the Vault tag, and every column heading sorts.",
+            "Needs a look now means documents the Vault has that are not approved or are out of date. SKUs with no document have their own filter, Not in the Vault."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.94.0",
       "date": "2026-12-11",
@@ -204,20 +244,6 @@
           "items": [
             "When Propago won't take the tracking for an order, Ship a Propago order now shows Propago's actual reason (for example a line, quantity or order status problem) instead of \"See results for detailed error information\".",
             "Press Retry on an order that failed before this update to see the reason."
-          ]
-        }
-      ]
-    },
-    {
-      "version": "1.87.2",
-      "date": "2026-12-02",
-      "entries": [
-        {
-          "title": "Ship a Propago order works for any Propago company",
-          "items": [
-            "Standalone mode no longer asks you to link a company to a customer first. Any order on your connected Propago account opens, is labelled and shipped, and the tracking goes back to Propago.",
-            "A company that is a customer here shows under that customer's name; any other shows under its Propago name, on the screen, the Shipped list and the packing slip.",
-            "When the same order number exists at two companies, you pick whose order it is."
           ]
         }
       ]
