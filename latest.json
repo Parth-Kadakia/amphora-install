@@ -1,9 +1,38 @@
 {
-  "version": "1.96.0",
-  "image": "registry.amphoracdn.com/amphora:1.96.0",
+  "version": "1.96.1",
+  "image": "registry.amphoracdn.com/amphora:1.96.1",
   "releasedAt": "2026-12-12",
-  "notes": "Your own team can ask an AI assistant about the warehouse",
+  "notes": "See a warehouse in 3D, and walk to any location · Can't be ordered with: categories, many products, or only on its own",
   "releases": [
+    {
+      "version": "1.96.1",
+      "date": "2026-12-12",
+      "entries": [
+        {
+          "title": "See a warehouse in 3D, and walk to any location",
+          "items": [
+            "A warehouse's page has a new button, See it in 3D. It opens the whole building as a model: every location where the floor plan puts its zone, pallet racking and shelving drawn as they are, and the stock that is in each one right now.",
+            "Turn the building and zoom, or press Walk and go down the aisles. Select any location to see its SKUs, the customer and the units.",
+            "Type a SKU or a location code in Find and every match lights up. Choose one from the list and you are standing in front of it.",
+            "Colour the building four ways: as it looks, what is in use, how many units, or which locations are Prime, reserved for a customer, switched off or holding expired stock.",
+            "A location's page and a zone's page have See it in the building, in 3D, which opens the model on that location or zone.",
+            "The better the floor plan is drawn, the truer the model. A zone with no box on the plan waits past the back wall until you place it."
+          ]
+        },
+        {
+          "title": "Can't be ordered with: categories, many products, or only on its own",
+          "items": [
+            "The Can't be ordered with card on a SKU's Pricing & limits tab is rebuilt. It says in one sentence what the product can't share an order with, and changes save straight away.",
+            "A whole category: keep a product off orders with everything in a category and its sub-categories. Products added to the category later are covered without touching the rule.",
+            "Several products at once: pick as many as you need from the search and save them together, or paste a column of SKU codes. Codes that don't match are named and left in the box to fix.",
+            "Only on its own: tick it and an order with that product can't have any other product. Good for made-to-order or oversized items that always ship separately.",
+            "On the portal, a buyer with an Only on its own product and other things in the cart is told why and the checkout places them as separate orders, one press. They can also take it off the cart.",
+            "A product's card also lists rules set on other products that reach it through its category.",
+            "Help now answers “how do I stop print-on-demand and stocked products mixing on an order” with this card, not with location settings."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.96.0",
       "date": "2026-12-12",
@@ -377,27 +406,6 @@
           "items": [
             "A product's Print tab could switch to the product builder but not back. Now, at the top of the builder, Use the simple print setup returns the product to one printed sheet: size, artwork and design.",
             "It asks first. What the product is made on, its decorated places and its steps are removed; the artwork you added stays in the customer's files. It is refused while a print job is open on the product — finish or cancel that first."
-          ]
-        }
-      ]
-    },
-    {
-      "version": "1.89.0",
-      "date": "2026-12-07",
-      "entries": [
-        {
-          "title": "More UPS and FedEx services, each with what it means",
-          "items": [
-            "New UPS services: Worldwide Express Plus (the earliest scheduled international air) and Express Critical (same day, booked with UPS by phone). New FedEx services: International Priority Express and International First.",
-            "Every UPS and FedEx service now says what it means, for example \"International air, usually 1–3 business days, by end of day.\" Buyers see it under the Service box at checkout, in bulk ship-to-many and in the app. On the customer's Carriers tab, the ? beside each carrier's services lists them all.",
-            "A customer offering every service gets the new ones automatically, except Express Critical, which appears in a portal only when it's ticked on the Carriers tab. Amphora won't rate it or buy a label for it: the warehouse books it with UPS and records the tracking number at the pack station.",
-            "Fixed: FedEx International Priority rates now match a customer's allowed FedEx services (FedEx renamed the service in its system)."
-          ]
-        },
-        {
-          "title": "Type a hex code for any portal color",
-          "items": [
-            "In Design studio → Look, every color now has a box beside its swatch where you can type or paste a hex code, such as #1f6f4a or the short form #2a4. A full code applies as soon as it's in; press Enter or click away to apply a short one, or Escape to leave the color as it was. Tapping the swatch still opens the color picker."
           ]
         }
       ]
