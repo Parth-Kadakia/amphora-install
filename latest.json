@@ -1,9 +1,45 @@
 {
-  "version": "1.96.1",
-  "image": "registry.amphoracdn.com/amphora:1.96.1",
-  "releasedAt": "2026-12-12",
-  "notes": "See a warehouse in 3D, and walk to any location · Can't be ordered with: categories, many products, or only on its own",
+  "version": "1.96.3",
+  "image": "registry.amphoracdn.com/amphora:1.96.3",
+  "releasedAt": "2026-12-14",
+  "notes": "Your AI assistant can answer any detail · Test worlds and Practice are gone",
   "releases": [
+    {
+      "version": "1.96.3",
+      "date": "2026-12-14",
+      "entries": [
+        {
+          "title": "Your AI assistant can answer any detail",
+          "items": [
+            "A staff member's AI assistant (Settings → AI assistants) can now look up any detail their role can open, not only orders, stock and reports. Ask it which of a customer's SKUs have a minimum order above 1, what a portal's user groups are, or what is on a rate card, and it finds the answer in Amphora's API and reads it as that person. It still only reads.",
+            "It still can't read sign-in details, passwords, API keys, the security settings, assistant connections, backups, updates or the license.",
+            "The SKU list in the API now includes each SKU's minimum and maximum order quantity and order multiple.",
+            "Settings → API keys always links to the API reference. Before, the link disappeared once the first key was made."
+          ]
+        },
+        {
+          "title": "Test worlds and Practice are gone",
+          "items": [
+            "Settings → Worlds, the demo world, test links and Open as a test world on a backup have been removed; a new install now goes straight to the dashboard after setup.",
+            "Practice, the guided exercises for new hires, ran only in the demo world, so it has been removed too.",
+            "Any world already on the server is left as it is on disk — Amphora just no longer starts or opens it."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "1.96.2",
+      "date": "2026-12-14",
+      "entries": [
+        {
+          "title": "A category shows its own products, out of the box",
+          "items": [
+            "Opening a parent category on a client portal now shows its sub-categories and only the products filed on that category, not every product below it. Nothing needs switching on.",
+            "Design studio → Catalog → \"A parent category lists only its own products\" is now on by default. A portal where it was switched off on purpose keeps it off. Switch it off to list everything below a parent again. The app follows the same setting."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.96.1",
       "date": "2026-12-12",
@@ -352,60 +388,6 @@
             "The budget is an indicator only. Nothing is held, refused or slowed when it is passed.",
             "People who see fees get a notification on the portal's bell at 80% and again when the month goes over, once each per month. The Billing tab shows the same standing beside the field.",
             "API: monthlyBudgetCents on updating a customer."
-          ]
-        }
-      ]
-    },
-    {
-      "version": "1.91.0",
-      "date": "2026-12-09",
-      "entries": [
-        {
-          "title": "Let chosen portal users see this month's fees",
-          "items": [
-            "New tick box on a portal user: Sees fees this month (Customer → Client portal → Users → Manage, and on Add a person). That person's portal gets a Fees this month report: the brand's order, pick, unit, rush, receiving, return and other fees so far this month, each with its quantity, rate and amount, a subtotal per group and a total. Last month is there to compare.",
-            "Only your team can tick it. No role or user group grants it, brand admins don't get it automatically, and nobody on the portal can give it to anyone.",
-            "The figures are the recorded billable work at the rates the invoice will use. Storage, the monthly portal fee, freight and one-off charges are added when the invoice is made, and the page says so.",
-            "API: seesFees on creating and updating a portal user.",
-            "The Users screen is tidier: Power buyer and Sees fees this month are in Manage, with a tag under the person's name; Account and invitation share one Status column; Sign in as is in Manage as Sign in as them."
-          ]
-        }
-      ]
-    },
-    {
-      "version": "1.90.0",
-      "date": "2026-12-08",
-      "entries": [
-        {
-          "title": "Cartons made of more than one piece",
-          "items": [
-            "A carton that is two or more flat pieces — a wrap in two halves, a tray and a lid — is now one product. In the product builder, under Decorated where, Add a piece on a dieline takes each piece's dieline (ArtiosCAD EPS or a full-size PDF) and makes a piece of that size.",
-            "The buyer uploads one print-ready PDF per piece. Each piece has its own dieline to download, its own check, its own proof with the cuts and folds over the art and its own folded 3D view. The order waits until every piece has a file that fits; a file made for one piece is refused on another.",
-            "The print job has a file per piece: the buyer's art, then that piece's dieline as its own last page for the cutting table."
-          ]
-        },
-        {
-          "title": "See a carton folded up in 3D, with the art on it",
-          "items": [
-            "For packaging on an ArtiosCAD dieline, the buyer's proof now has a Folded up view: the piece in 3D with their art on it. Fold it up plays it folding from flat, the slider stops it anywhere in between, and dragging turns it. The designer's Preview has it too.",
-            "It is a picture for checking where the art lands, not a structural drawing: straight creases fold a quarter turn, slanted ones stay flat. A plain PDF dieline has no folded view."
-          ]
-        },
-        {
-          "title": "Cartons on an ArtiosCAD dieline: one print-ready file for the whole sheet",
-          "items": [
-            "The designer's Dieline section now takes the full-size EPS a structural designer exports from ArtiosCAD. Amphora keeps the cut and crease lines, leaves out the dimensions and notes, and makes the page exactly the blank with 1/8 in of bleed. The letter-size plot PDF that comes with it is not at full size, so it is refused with a message asking for the EPS.",
-            "New: One file for the whole sheet. The client uploads one print-ready PDF for the whole flat piece when they order. It is placed at full size and never scaled, as vector with its colours untouched. Its page must be the piece — the flat size exactly, or with the same bleed on every edge. Any other size is refused and the message says both sizes.",
-            "A file per panel still works, and both can be used on one design. On a Their artwork box, Fit → Full size makes any box take a full-size PDF.",
-            "In the portal the buyer sees the size, the bleed and how far to keep text from cuts and folds, and can Download the dieline as a full-size PDF with Cut and Crease as layers.",
-            "Fixed: on a product with bleed, the dieline on the proof was drawn slightly too large. It now sits exactly on the piece."
-          ]
-        },
-        {
-          "title": "A way back from the product builder to the simple print setup",
-          "items": [
-            "A product's Print tab could switch to the product builder but not back. Now, at the top of the builder, Use the simple print setup returns the product to one printed sheet: size, artwork and design.",
-            "It asks first. What the product is made on, its decorated places and its steps are removed; the artwork you added stays in the customer's files. It is refused while a print job is open on the product — finish or cancel that first."
           ]
         }
       ]
