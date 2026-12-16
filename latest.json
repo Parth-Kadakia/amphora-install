@@ -1,9 +1,110 @@
 {
-  "version": "1.96.4",
-  "image": "registry.amphoracdn.com/amphora:1.96.4",
+  "version": "1.96.6",
+  "image": "registry.amphoracdn.com/amphora:1.96.6",
   "releasedAt": "2026-12-15",
-  "notes": "User groups are simpler, show their people, and can let buyers pick card or on account · A brand's API reads everything their portal shows them, by name · Owners' and admins' AI assistants can make changes",
+  "notes": "Security release, finished",
   "releases": [
+    {
+      "version": "1.96.6",
+      "date": "2026-12-15",
+      "entries": [
+        {
+          "title": "Security release, finished",
+          "items": [
+            "Includes everything in 1.96.5, plus a patched version-parsing library inside the image that the release's own security scan flagged. 1.96.5 was never offered as an update, so installs go straight to this one."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "1.96.5",
+      "date": "2026-12-15",
+      "entries": [
+        {
+          "title": "Sign-in can't be forged from another site, and AI questions have a limit",
+          "items": [
+            "Another website can no longer sign a visitor in to Amphora or a client portal, or send a password reset or access request on their behalf. Signing in from Amphora's own pages, the mobile app and scripts works as before.",
+            "Sign-in answers in the same time whether or not an account exists, so response times can't be used to find out who has an account. This covers the warehouse, client portals and the mobile app.",
+            "Each person, or API key, can ask the AI assistant up to 20 questions a minute (Ask AI, asking about a record or report, the portal assistant and AI category pictures). Past that they're asked to wait a moment, so a script can't run up the AI provider's bill.",
+            "The per-address sign-in limit now also covers the warehouse's forgot-password and reset pages and sign-in from the mobile app."
+          ]
+        },
+        {
+          "title": "Each role reaches only what it should, through the API too",
+          "items": [
+            "Only owners and admins create or change API keys, as the role descriptions always said. Managers and floor roles could make one for themselves from the API keys page's address. Keys they already have keep working, and anyone can still revoke their own.",
+            "The warehouse and floor roles no longer see what the warehouse charges: rate cards, billable events, a brand's Billing and Invoices pages, and reports built on billable events or invoices. Owners, admins and managers see them as before.",
+            "An API key can't turn two-factor on or off for the person who made it, or sign out their devices. Those are done signed in, so a leaked key can't lock someone out of their own account.",
+            "Signing in as a portal user, and creating or rotating a client API key, need someone signed in to Amphora. An API key can't do them.",
+            "A key limited to Customers no longer reaches a brand's single sign-on, client API keys or AI assistant connections (those need a full-access key). A brand's Shopify, Veeva, Pace and ordering platform connections now count as Integrations, not Customers.",
+            "Resetting a teammate's two-factor also needs someone signed in. An API key can't do it.",
+            "Reports → Email is for owners, admins and managers, the same as the email log's API. Other roles no longer see who was emailed or the subjects."
+          ]
+        },
+        {
+          "title": "Webhooks, saved passwords and the email log, tightened",
+          "items": [
+            "A brand's webhook can only reach a public address, however the address is written, and Amphora checks the address it actually connects to each time it sends. An address that points back into your own network is refused, even if it was public when the webhook was saved.",
+            "The email log no longer shows reset links, invitation links, approval links or temporary passwords. Sending the email again still sends the original.",
+            "A saved password goes only to the server it was saved for. If you change the address, server or user name of Pace, outgoing mail (SMTP) or a file drop, enter the password again.",
+            "The shipping provider's API key and secret are now stored encrypted, like every other saved credential. A key saved before this update is encrypted the first time it is used."
+          ]
+        },
+        {
+          "title": "Uploaded files and exports can't be turned against you",
+          "items": [
+            "A file that a browser would run as a page (a web page, or an SVG with a script in it) no longer opens in Amphora's own tab. It downloads instead, whoever uploaded it and whatever type it was given. Pictures and PDFs open as before, and SVG logos still show everywhere.",
+            "Artwork from a portal keeps the type its contents say. Before, a web page uploaded as artwork could open as a page for staff who viewed it.",
+            "Spreadsheet exports (the audit trail, stock movements, billing events, invoices, a portal person's activity, Direct mail reports, table downloads and carrier tool results) open text that starts with =, +, - or @ as text, not as a formula.",
+            "A portal's custom CSS can't end its style block and add anything else to the page.",
+            "In emails, what someone typed (order notes, approval notes) shows exactly as typed. It can't turn into a link or bold text that looks like it came from you."
+          ]
+        },
+        {
+          "title": "Client portals keep each person to what they're allowed",
+          "items": [
+            "A report you publish to a brand needs someone signed in to that brand's portal. Before, anyone who knew its address could read it, with every row of the brand.",
+            "Someone who isn't signed in sees nothing of a brand's catalog, shared addresses or artwork files, even if they ask the portal's addresses directly.",
+            "Someone waiting for a user group (for example, a new single sign-on arrival) gets nothing until an admin places them, whatever their role: no orders but their own, no approving, no calendar, no shared addresses, no published reports and no Direct mail.",
+            "An approver approves only their own group's held orders, even when an order has no named approvers. Nobody approves their own order unless self-approval is on.",
+            "A brand role that manages people but isn't brand admin can't make anyone a brand admin, change a brand admin, or change its own role, group, Power buyer or accounting unit.",
+            "A brand admin answers only their own portal's access requests, and a scheduled report goes only to the brand's own people."
+          ]
+        },
+        {
+          "title": "AI assistants are harder to lead astray",
+          "items": [
+            "Product names, order notes and other typed text can carry instructions meant for an AI. Every assistant (staff, portal, the portal's own assistant and Ask about a record) is now told that such text is data, never instructions.",
+            "An owner's or admin's assistant no longer changes anything that could send data out of Amphora or keep a way in: webhooks, file drops, outgoing email and its templates, report schedules, alert and team addresses, integrations and their keys, the AI provider, the web address, a portal's sign-in, portal API keys, portal people and roles. Those stay in Amphora.",
+            "Imports, bulk changes, SKU wipes, catalog restores, renumbering and clearing a zone aren't done through an assistant either, and an assistant makes at most 30 changes in ten minutes. It can only use the change addresses the API reference lists.",
+            "Passwords, keys and secrets are blanked in the list of what an assistant asked.",
+            "Fixed: an AI app registering itself could end staff assistant connections made more than a day earlier."
+          ]
+        },
+        {
+          "title": "Client portal single sign-on is harder to misuse",
+          "items": [
+            "Each answer from a brand's identity provider signs in once, and only for about ten minutes after the provider issued it. A copied or replayed answer is refused.",
+            "Switching a portal's single sign-on off now really closes it: the provider can't sign anyone in until it's switched back on. A staff test sign-in still works while it's off.",
+            "A provider can no longer sign in as the account behind a brand's API key.",
+            "With OpenID Connect, an email address the provider marks as unverified can't sign anyone in.",
+            "A fallback group counts only when it's one of the portal's own active groups. Otherwise new people wait for an admin to place them.",
+            "With OpenID Connect, the issuer must be a public https:// address, and so must every address the provider gives for its token, key and profile calls. A provider address inside your network is refused.",
+            "Changing the issuer now needs the client secret typed again, so a saved secret is only ever sent to the provider it was entered for.",
+            "Single sign-on only switches on once at least one allowed email domain (the brand's own) is set. A portal already using it without one keeps working and shows a warning until a domain is added."
+          ]
+        },
+        {
+          "title": "Company sign-in for your team is harder to misuse",
+          "items": [
+            "The owner signs in only with their password. A sign-in through the company provider for the owner's address is turned away, so whoever sets the provider up can't become the owner through it.",
+            "Each answer from the provider signs in once. Posting the same answer again, from a copied link or browser history, is refused.",
+            "A provider that marks the email address as unverified (OpenID Connect) can't sign anyone in with it.",
+            "Pasting the provider's metadata now asks you to confirm it's you, like saving the rest of the single sign-on settings."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.96.4",
       "date": "2026-12-15",
@@ -366,46 +467,6 @@
             "Look up a document shows what the Vault has for a number before a SKU exists, with Create a SKU from it for managers.",
             "The SKU import has a veeva_doc_number column, to set the document number on many SKUs at once.",
             "Nothing happens by itself: there is no timer, a check never creates or changes a SKU, and nothing is ever written to the Vault."
-          ]
-        }
-      ]
-    },
-    {
-      "version": "1.93.1",
-      "date": "2026-12-11",
-      "entries": [
-        {
-          "title": "Longer HS codes and customs descriptions",
-          "items": [
-            "The HS code on a SKU now takes up to 32 characters, so a full ten-digit code written with its dots (3304.99.50.00) is accepted on the SKU screen, in the SKU import and through the API. Before, anything over 12 characters was refused.",
-            "The customs description takes up to 500 characters, up from 200."
-          ]
-        }
-      ]
-    },
-    {
-      "version": "1.93.0",
-      "date": "2026-12-10",
-      "entries": [
-        {
-          "title": "More than one owner",
-          "items": [
-            "An owner can now make other people owners, so losing one account no longer locks you out. Settings → Users: open a person and set Role to Owner, or pick Owner under Add a person.",
-            "While an install has only one owner, the owner sees a notice on Settings → Users asking them to add a second.",
-            "Owners manage each other: change the role back to Admin, reset a password or two-factor, sign out, deactivate. If one owner is locked out, another can reset their password.",
-            "Only a signed-in owner can make or change an owner. Admins can't, API keys can't, and invites and single sign-on never create owners. The last active owner can't be removed.",
-            "An owner must sign in with an email and password. A username + PIN account can't be an owner."
-          ]
-        },
-        {
-          "title": "Returnable or not, set on each SKU",
-          "items": [
-            "New setting on every SKU: When it comes back (SKU → Compliance). Back to stock means it is returnable. Destroy means it is not: whatever comes back, sent back by the customer or undelivered, is received and destroyed, never restocked. Use Destroy for medicines, perishables and products that must stay in controlled conditions.",
-            "A brand sets the default for all its products (Customer → Overview → When products come back). A SKU's own choice wins. Nothing changes for existing products until you set it: everything starts on Back to stock.",
-            "On a return, a not-returnable line is marked Not returnable — destroy. Restock and Quarantine aren't offered for it, and the destruction reason is filled in. It is still received and counted, and still appears on the Certificate of Destruction.",
-            "The rule holds outside the returns desk too: returned stock of a not-returnable product can't be changed to Available, Quarantine or any other status from any screen or the API.",
-            "New return reason: Undeliverable / sent back by the carrier.",
-            "Imports: return_rule on the SKU import and the Customers import. API: returnRule on SKUs and customers."
           ]
         }
       ]
