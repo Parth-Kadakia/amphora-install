@@ -1,9 +1,25 @@
 {
-  "version": "1.96.6",
-  "image": "registry.amphoracdn.com/amphora:1.96.6",
+  "version": "1.96.7",
+  "image": "registry.amphoracdn.com/amphora:1.96.7",
   "releasedAt": "2026-12-15",
-  "notes": "Security release, finished",
+  "notes": "Temporary passwords are only for getting in",
   "releases": [
+    {
+      "version": "1.96.7",
+      "date": "2026-12-15",
+      "entries": [
+        {
+          "title": "Temporary passwords are only for getting in",
+          "items": [
+            "Someone signing in with a temporary password (from Add a team member, Invite several, a welcome email, or an admin setting their password) must choose their own before they can do anything else, on any page or through the API.",
+            "Generated temporary passwords are much harder to guess: two words plus eight characters, like Harbour-Kestrel-7KQ4-M9TX.",
+            "A password reset or invitation link works exactly once, even if it's opened twice at the same moment, for your team and for client portals. A portal's reset link also can't change anything on another portal.",
+            "Client portal sign-on: an allowed domain typed as @example.com (or as a whole address) is saved as example.com, the box also adds it on a comma, a space or clicking away, and Save rules keeps one still sitting in the box.",
+            "Setting up or changing carrier accounts and ordering platform connections, and a brand's link or credentials for them, needs someone signed in. An API key can still run the syncs and imports."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.96.6",
       "date": "2026-12-15",
@@ -421,52 +437,6 @@
           "items": [
             "On a customer's Veeva Vault page, a Vault status stays on one line, SKUs the Vault doesn't have show a plain Not in the Vault tag, and every column heading sorts.",
             "Needs a look now means documents the Vault has that are not approved or are out of date. SKUs with no document have their own filter, Not in the Vault."
-          ]
-        }
-      ]
-    },
-    {
-      "version": "1.94.0",
-      "date": "2026-12-11",
-      "entries": [
-        {
-          "title": "Remove test SKUs with their history",
-          "items": [
-            "Practice SKUs made to build and show a portal can now be removed even after they have stock, orders or returns. Customers → the customer → SKUs → Remove test SKUs: tick the SKUs, see exactly what goes, type the customer's code, and they are gone.",
-            "Each SKU goes with its stock, movements, orders and returns. An order that also holds other SKUs stays, with those lines. Categories, portal design, users and every SKU you didn't tick are untouched.",
-            "Owners only, and only before the customer has gone live: a Prospect, Onboarding, or an Active customer that has never been invoiced. Anything already invoiced is refused.",
-            "A backup of the database is taken first, and the audit trail records who removed which SKUs."
-          ]
-        },
-        {
-          "title": "Hazmat and cage in the locations import",
-          "items": [
-            "The locations import and export have two new columns, hazmat and cage (yes / no). They mark the location's zone as a hazmat zone or a locked cage, on new zones and existing ones.",
-            "Hazmat and cage belong to the whole zone, so give every location of a zone the same answer. The preview lists the zones that will change, and names any zone whose rows disagree and leaves it as it is."
-          ]
-        },
-        {
-          "title": "A tidier customer Details form",
-          "items": [
-            "Customer → Overview → Details is grouped into Company, Shipping, Lots and returns, Preferred zones and Notes, on one even two-column layout with a short line under each field.",
-            "Preferred zones is now a search box: type to find a zone and pick it, and the chosen zones show as tags you can remove. No more wall of tick boxes in a building with hundreds of zones."
-          ]
-        },
-        {
-          "title": "Categories on a customer's SKU list",
-          "items": [
-            "Customers → the customer → SKUs now shows each SKU's categories under its name, as Parent › Child for nested ones. A SKU in none reads No category, so gaps are easy to spot."
-          ]
-        },
-        {
-          "title": "Veeva Vault: check a brand's SKUs against their Vault",
-          "items": [
-            "Connect a brand's Veeva Vault under Customers → the customer → Veeva Vault with the Vault address and one user name and password. The login is tried before it is saved, and the password is stored encrypted.",
-            "Check SKUs now asks the Vault about every SKU of the brand; Check the Vault on SKU → Compliance asks about one. You get the document's status, version, expiry date and a link to it in the Vault.",
-            "A SKU is matched by its code, or by the Veeva document number you set on it. When the full code isn't in the Vault, the code without its unit or revision ending is tried, and the screen says how each SKU was matched.",
-            "Look up a document shows what the Vault has for a number before a SKU exists, with Create a SKU from it for managers.",
-            "The SKU import has a veeva_doc_number column, to set the document number on many SKUs at once.",
-            "Nothing happens by itself: there is no timer, a check never creates or changes a SKU, and nothing is ever written to the Vault."
           ]
         }
       ]
