@@ -1,9 +1,22 @@
 {
-  "version": "1.98.0",
-  "image": "registry.amphoracdn.com/amphora:1.98.0",
+  "version": "1.98.5",
+  "image": "registry.amphoracdn.com/amphora:1.98.5",
   "releasedAt": "2026-12-17",
-  "notes": "Location on/off by scan · a damaged pallet in one step · find and undo any receipt",
+  "notes": "A PDF as a SKU's picture",
   "releases": [
+    {
+      "version": "1.98.5",
+      "date": "2026-12-17",
+      "entries": [
+        {
+          "title": "A PDF as a SKU's picture",
+          "items": [
+            "A SKU whose only artwork is a PDF (a sticker, a label, a flyer) can show it in the portal: drop the PDF on the SKU's Images tab and its first page joins the images as a picture, while the PDF is filed in the documents as before. For a PDF already filed, Use as picture next to it puts page 1 on the SKU's images at once.",
+            "Dropping a file that's already there now says whether it's already among the images or the documents."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.98.0",
       "date": "2026-12-17",
@@ -263,22 +276,6 @@
             "On the portal, a buyer with an Only on its own product and other things in the cart is told why and the checkout places them as separate orders, one press. They can also take it off the cart.",
             "A product's card also lists rules set on other products that reach it through its category.",
             "Help now answers “how do I stop print-on-demand and stocked products mixing on an order” with this card, not with location settings."
-          ]
-        }
-      ]
-    },
-    {
-      "version": "1.96.0",
-      "date": "2026-12-12",
-      "entries": [
-        {
-          "title": "Your own team can ask an AI assistant about the warehouse",
-          "items": [
-            "Settings → AI assistants: switch it on, and owners, admins, managers and warehouse leads can connect Claude, ChatGPT or another assistant to Amphora itself.",
-            "They ask in plain words: what's late today, where a SKU is, why an order hasn't shipped, what is running low, what Resolve has open, how a customer did against its SLA.",
-            "Read-only. Each person signs in as themselves and the assistant sees only what their role can open: a warehouse lead's assistant can't read invoices or labor cost.",
-            "The same page lists who has connected what and every question asked, with a Disconnect button. Signing someone out everywhere, a password reset or switching their account off ends their connections too.",
-            "Off until an owner or admin switches it on. The client portal's assistants are separate and stay per customer."
           ]
         }
       ]
