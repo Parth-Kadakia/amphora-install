@@ -1,9 +1,39 @@
 {
-  "version": "1.96.7",
-  "image": "registry.amphoracdn.com/amphora:1.96.7",
-  "releasedAt": "2026-12-15",
-  "notes": "Temporary passwords are only for getting in",
+  "version": "1.97.0",
+  "image": "registry.amphoracdn.com/amphora:1.97.0",
+  "releasedAt": "2026-12-17",
+  "notes": "Locations in use in the ordering platform · Add several kit parts at once; a category picture from its products · A draft that's in a kit can be merged",
   "releases": [
+    {
+      "version": "1.97.0",
+      "date": "2026-12-17",
+      "entries": [
+        {
+          "title": "Locations in use in the ordering platform",
+          "items": [
+            "Stock that lives only in the ordering platform is invisible to Amphora, so a location that looks empty here may be full on the floor. Import the ordering platform's location report (Stock → Locations → Ordering-platform locations) and every location it shows with a product is in use: put-away never suggests it, and nothing of ours can be received, moved, returned or transferred into it. Which product is there isn't kept.",
+            "Each report replaces the last, so a location it shows empty is free again. Stock Amphora already holds in a location in use is left alone. Such locations carry an In use elsewhere badge, and Show locations in use lists them.",
+            "A report that would free more than half the locations in use at once (a cut-off export, the wrong file) is held for a manager to apply or discard; the report in force stays until then.",
+            "Owners and admins can set a folder Amphora watches: drop the report there and it's imported within a minute, then moved to done/ or failed/. Managers are told when a report is held, fails, or gets old."
+          ]
+        },
+        {
+          "title": "Add several kit parts at once; a category picture from its products",
+          "items": [
+            "Kit contents: + Add several under a group opens a list to tick from. Search by code, name or UPC, tick as many as you need (ticks stay while you search again) or Tick all shown, then Add N parts. They join the end of the group, locked and one each.",
+            "Drafts and discontinued SKUs are no longer offered as kit parts. Set a draft up, or merge it into the SKU it really is, first.",
+            "A category's Make a picture has From its products: the pictures of the products in the category (sub-categories included), laid out together on white, as they are, up to 9. Needs no image generation.",
+            "The Customers screen, and its Export CSV, list customers A–Z by name."
+          ]
+        },
+        {
+          "title": "A draft that's in a kit can be merged",
+          "items": [
+            "Set up this draft → We already have it now works when the draft is a part of a kit. The real SKU takes its place in each kit, with the same quantity; a kit that already has the real SKU keeps its own line. What merging does lists the kits before you merge."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.96.7",
       "date": "2026-12-15",
@@ -397,46 +427,6 @@
             "Scan mode → Move: scan a pallet's or carton's plate, scan where it's going, and press Move pallet (or scan the location again). Everything on the plate goes with it. Before, the gun always asked for an item and moved one product off the plate.",
             "To move only some of what's on a plate, scan the item after the plate, as before.",
             "Scan mode's own Receive, Move, Adjust and Status now behave like the pick and count stations when the Wi-Fi drops: a scan that got no answer is never booked twice when you do it again, and where offline scanning is switched on for everything, it is saved on the scanner and sent when the connection is back."
-          ]
-        }
-      ]
-    },
-    {
-      "version": "1.95.0",
-      "date": "2026-12-11",
-      "entries": [
-        {
-          "title": "The new-version email says why it is waiting, and can be sent now",
-          "items": [
-            "When the email for a new version hasn't gone out, Settings → General → Updates now says so and gives the reason, such as server errors since the update, with the time it last looked.",
-            "Send it to all now sends it straight away. It still goes out only once.",
-            "A rough patch right after an update no longer holds the email back for the whole day: only the last half hour counts.",
-            "If a version never got its email before the next update came, the next email covers both."
-          ]
-        },
-        {
-          "title": "See every email and send any of them again",
-          "items": [
-            "Customers → the brand → Sent emails lists every email written for that brand's people: order confirmations, approvals, shipping notices, invitations. Reports → Email has the same list for everyone.",
-            "Search by address, name, subject or order number, and filter by kind of email or status. Click a subject to read the email as it was written, with when it went, how many tries it took and what the mail provider answered.",
-            "Resend on any row sends the same email again, also to a different address if you change it. The first one stays in the list. An order's Emails section has Resend on every line too.",
-            "An email the provider refuses is now retried 12 times over about 20 hours instead of 6 times in half an hour, so a provider that is down for an afternoon loses nothing. Emails waiting when the server restarts go out when it is back."
-          ]
-        },
-        {
-          "title": "Change many SKUs at once",
-          "items": [
-            "Customers → the customer → SKUs has a tick box on every row. Tick some, or the whole page, and a bar at the foot sets them all to Active, Draft or Discontinued in one go.",
-            "When the filters match more SKUs than the page shows, Tick all that match takes every one of them. Filter by status, type, category or a search first, then tick.",
-            "Before a customer has gone live, the same bar has Remove with history for practice SKUs, and Remove test SKUs now sits above the list instead of at its foot. Admins can use it as well as owners.",
-            "The SKU list is a table whose column headings sort, and the buttons above it are grouped: filters and New SKU on top, then Import, then Tools."
-          ]
-        },
-        {
-          "title": "A clearer Veeva Vault check list",
-          "items": [
-            "On a customer's Veeva Vault page, a Vault status stays on one line, SKUs the Vault doesn't have show a plain Not in the Vault tag, and every column heading sorts.",
-            "Needs a look now means documents the Vault has that are not approved or are out of date. SKUs with no document have their own filter, Not in the Vault."
           ]
         }
       ]
