@@ -1,9 +1,28 @@
 {
-  "version": "1.99.1",
-  "image": "registry.amphoracdn.com/amphora:1.99.1",
+  "version": "1.99.2",
+  "image": "registry.amphoracdn.com/amphora:1.99.2",
   "releasedAt": "2026-12-23",
-  "notes": "Shelving coded SR-07-19-05 draws as racks in 3D · Delete locations from a spreadsheet",
+  "notes": "A filter under every column of every table · Speed cells draw on their shelf in 3D",
   "releases": [
+    {
+      "version": "1.99.2",
+      "date": "2026-12-23",
+      "entries": [
+        {
+          "title": "A filter under every column of every table",
+          "items": [
+            "Every table now has a filter box under each column heading: type part of the text, several values with commas, >, <, = for numbers and dates, or — for empty cells. Boxes in several columns all have to match.",
+            "Reports that page — Locations, Audit trail, Billable activity, Demand, Expiring lots, Low stock, Draft SKUs and Destructions — filter every row, not just the page on screen; Locations, Demand, Expiring lots, Low stock and the ledger export exactly the filtered rows. The stock ledger adds When and Qty to its column searches."
+          ]
+        },
+        {
+          "title": "Speed cells draw on their shelf in 3D",
+          "items": [
+            "A speed-cell code like SR-14-37-01-A-01 reads as aisle 14, bay 37, level 1, cell A-01: the cells stand side by side on that shelf of the rack instead of as floor spots."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.99.1",
       "date": "2026-12-23",
@@ -287,29 +306,6 @@
           "items": [
             "An owner's or admin's AI assistant (Settings → AI assistants) can now change things as that person, not only read: create a SKU or a category, edit a customer's settings, fix an order. It says exactly what it will change and waits for a yes before each one.",
             "Managers' and warehouse leads' assistants still only read. No assistant ever changes people, roles, sign-in, API keys, security, backups, updates or the license."
-          ]
-        }
-      ]
-    },
-    {
-      "version": "1.96.3",
-      "date": "2026-12-14",
-      "entries": [
-        {
-          "title": "Your AI assistant can answer any detail",
-          "items": [
-            "A staff member's AI assistant (Settings → AI assistants) can now look up any detail their role can open, not only orders, stock and reports. Ask it which of a customer's SKUs have a minimum order above 1, what a portal's user groups are, or what is on a rate card, and it finds the answer in Amphora's API and reads it as that person. It still only reads.",
-            "It still can't read sign-in details, passwords, API keys, the security settings, assistant connections, backups, updates or the license.",
-            "The SKU list in the API now includes each SKU's minimum and maximum order quantity and order multiple.",
-            "Settings → API keys always links to the API reference. Before, the link disappeared once the first key was made."
-          ]
-        },
-        {
-          "title": "Test worlds and Practice are gone",
-          "items": [
-            "Settings → Worlds, the demo world, test links and Open as a test world on a backup have been removed; a new install now goes straight to the dashboard after setup.",
-            "Practice, the guided exercises for new hires, ran only in the demo world, so it has been removed too.",
-            "Any world already on the server is left as it is on disk — Amphora just no longer starts or opens it."
           ]
         }
       ]
