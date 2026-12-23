@@ -1,9 +1,22 @@
 {
-  "version": "1.99.2",
-  "image": "registry.amphoracdn.com/amphora:1.99.2",
+  "version": "1.99.3",
+  "image": "registry.amphoracdn.com/amphora:1.99.3",
   "releasedAt": "2026-12-23",
-  "notes": "A filter under every column of every table · Speed cells draw on their shelf in 3D",
+  "notes": "A partial carton on the same receipt",
   "releases": [
+    {
+      "version": "1.99.3",
+      "date": "2026-12-23",
+      "entries": [
+        {
+          "title": "A partial carton on the same receipt",
+          "items": [
+            "Receiving in cartons (or packs, pallets) takes + Loose pieces for the short one: 3 cartons of 12 + 5 loose books 41 units as one receipt, one license plate and one placard for the total — no second receipt as Each.",
+            "It reads \"3 cartons × 12 + 5 loose\" on the ledger, the receipt and the client's Receipts report. An ASN line whose expected quantity isn't whole cartons offers \"receive as 4 cartons of 24 + 4 loose\" in one tap. The receiving CSV takes a loose column."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.99.2",
       "date": "2026-12-23",
@@ -272,40 +285,6 @@
             "Each answer from the provider signs in once. Posting the same answer again, from a copied link or browser history, is refused.",
             "A provider that marks the email address as unverified (OpenID Connect) can't sign anyone in with it.",
             "Pasting the provider's metadata now asks you to confirm it's you, like saving the rest of the single sign-on settings."
-          ]
-        }
-      ]
-    },
-    {
-      "version": "1.96.4",
-      "date": "2026-12-15",
-      "entries": [
-        {
-          "title": "User groups are simpler, show their people, and can let buyers pick card or on account",
-          "items": [
-            "An open group now starts with its name and one plain line saying what it allows: what it orders from, whether orders need approval, how it pays, where it ships and its allowances.",
-            "Each section shows the common choice first. Rarer settings sit under More options: single products and attribute match, per-order caps and cost centers, countries, rush, carriers and services, re-order, saved carts and the reports. More options opens by itself when something in it is set. Nothing was removed, and Reports now lives under What they can do.",
-            "New People tab: see who is in the group, tick people or Select all, and Remove from group. Removed people move to another group or wait for a group (they can sign in and browse, but can't order or approve). Nobody drops to the open default.",
-            "Add people searches the brand's portal users, shows which group each is in now, and adds the ones you tick. A person is in one group at a time, so adding moves them. People who sign in with SSO get their group from the identity provider at each sign-in, and the page says so.",
-            "Payment has a third choice, Card or on account: the buyer picks at checkout. On account works exactly like an on-account group; Card works exactly like a card group, with the charge timing you chose. Card is offered only when a card processor is set up. Until then the group orders on account. The phone app places these orders on account."
-          ]
-        },
-        {
-          "title": "A brand's API reads everything their portal shows them, by name",
-          "items": [
-            "A brand's own API (their portal link → API) now gives products with their categories by name, path and description, not only ids, plus the call-to-action line, New and Updated badges, when each was added and last changed, and the ordering limit with what is left. A new GET /categories returns the category tree the portal shows.",
-            "Filter products by a category's id, path (Apparel > Shirts) or name, with its sub-categories if wanted, and by updatedSince to sync only what changed. Orders take updatedSince too.",
-            "A product's detail adds the caps on it with what is left, a kit's parts with pictures and shades, and what to send for a kit's personalized part.",
-            "An order's detail adds each line's type, kit and backordered quantity, line totals when prices show, the approval steps with who decided and when, the buyer's checkout answers, the cost centre by code and name, and the carrier's own tracking link.",
-            "New: GET /asns/<code> shows one inbound shipment line by line, with lot, expiry, expected, received and the difference.",
-            "Still limited to what the key's user group sees in the portal: hidden products and categories never appear, prices only where the portal shows them. Nothing existing was renamed or removed; categoryIds now lists only categories the key can see."
-          ]
-        },
-        {
-          "title": "Owners' and admins' AI assistants can make changes",
-          "items": [
-            "An owner's or admin's AI assistant (Settings → AI assistants) can now change things as that person, not only read: create a SKU or a category, edit a customer's settings, fix an order. It says exactly what it will change and waits for a yes before each one.",
-            "Managers' and warehouse leads' assistants still only read. No assistant ever changes people, roles, sign-in, API keys, security, backups, updates or the license."
           ]
         }
       ]
