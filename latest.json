@@ -1,9 +1,65 @@
 {
-  "version": "1.98.5",
-  "image": "registry.amphoracdn.com/amphora:1.98.5",
-  "releasedAt": "2026-12-17",
-  "notes": "A PDF as a SKU's picture",
+  "version": "1.99.0",
+  "image": "registry.amphoracdn.com/amphora:1.99.0",
+  "releasedAt": "2026-12-23",
+  "notes": "Filter any report column, a location report, and Build it fixed · On hand and Available on a customer's SKU list · Work done before the rate card is signed bills at that card · Oversized, overlength and double wide pallet storage · Pallet sizes: Half, Oversized, Euro and your own · Sub-categories on the SKU sheet land where they belong",
   "releases": [
+    {
+      "version": "1.99.0",
+      "date": "2026-12-23",
+      "entries": [
+        {
+          "title": "Filter any report column, a location report, and Build it fixed",
+          "items": [
+            "Every column of a report's results has a filter box under its heading: text matches any part, numbers, money and dates also take > < >= <= =. The count reads “2 of 5 rows”. In the builder and on reports given to a portal.",
+            "Locations (Report on → All tables) lists every location, empty ones too, with its type, pallet size, zone, rules and limits — and now what it holds: units, SKUs, customers, empty or not, last movement. Filter on location type, or summarise by it.",
+            "Reports in plain words: Build it no longer fails with “Enum value 'count' does not match declared type”. The AI provider stopped accepting the report form Amphora sent; the form is fixed and checked by a test."
+          ]
+        },
+        {
+          "title": "On hand and Available on a customer's SKU list",
+          "items": [
+            "Customer → SKUs shows On hand and Available for every SKU, the same numbers as the SKU's Inventory tab. Available is what's free to promise: units in Available status, less what open orders hold and what backorders are owed. It turns red at 0 or below.",
+            "Both columns sort, so the empty and the owed come to the top in one click. A kit holds no stock of its own and shows —."
+          ]
+        },
+        {
+          "title": "Work done before the rate card is signed bills at that card",
+          "items": [
+            "Receive for a new client before their contract is signed: the work is counted as it happens, and when you assign their first rate card every fee not yet on an invoice takes that card's rates at once.",
+            "Customer → Billing says how many earlier fees that priced, since when, and the total. The fee stream and its CSV then carry dollars, for clients you bill outside Amphora too.",
+            "A later card never changes a price already set, and fees already on an invoice are left as billed."
+          ]
+        },
+        {
+          "title": "Oversized, overlength and double wide pallet storage",
+          "items": [
+            "Rate cards have three new storage fees: Oversized pallet, Overlength pallet and Double wide pallet, each per occupied position a month.",
+            "Tag a pallet position Oversized, Overlength or Double wide (Overlength and Double wide are new pallet sizes), and it bills at that fee. Every other position bills at the pallet fee.",
+            "Invoices, the customer's Reports tab and the portal's fees page show a storage line for each size. A card that leaves one of the three at $0 bills those positions at the pallet fee (noted for staff in the line's detail, not on the client's invoice)."
+          ]
+        },
+        {
+          "title": "Pallet sizes: Half, Oversized, Euro and your own",
+          "items": [
+            "Settings → General → Pallet sizes: Standard, Half, Quarter, Oversized, Euro, Display, Overlength and Double wide to start with. Add your own, rename, switch off, reorder, give each a size in inches, and tick which other sizes each also fits in.",
+            "Tag a pallet position with the size it takes: on its Location settings, many at once from Stock → Locations (tick them, then Pallet size → Set), or with the pallet_size column of the locations spreadsheet. Sized positions carry a badge, and Stock → Locations filters by size.",
+            "Say a pallet's size on the Receive desk (Pallet), in Scan mode beside New pallet, or later on the pallet's own page. Once said, a manager changes or clears it.",
+            "Put-away offers a pallet the positions of its own size first, then the sizes it also fits in, never one it doesn't. Or choose Treat them all the same, and every size it fits ranks alike.",
+            "Moving a pallet to a position it doesn't fit, or receiving it straight into one, is refused with both sizes named. A manager can go ahead anyway, and that's in the audit log. No size on either side means any; loose stock and cartons aren't affected."
+          ]
+        },
+        {
+          "title": "Sub-categories on the SKU sheet land where they belong",
+          "items": [
+            "In the categories column, a sub-category can be written from any level whose name is unique: Makeup > Lipsticks finds Brand > Makeup > Lipsticks instead of making a second, top-level Makeup. Missing levels are made under the deepest level that matches.",
+            "A name that sits in more than one place (Apparel under Fitness and under Outlet) is never guessed: the row says to write the full path.",
+            "Checking a file now lists every category the import would make, before anything changes.",
+            "Several categories in one cell can be separated by ; or | — in the SKU import and the Reorganize spreadsheet alike. The Reorganize spreadsheet and the Categories import read sub-category paths the same way."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.98.5",
       "date": "2026-12-17",
@@ -247,35 +303,6 @@
           "items": [
             "Opening a parent category on a client portal now shows its sub-categories and only the products filed on that category, not every product below it. Nothing needs switching on.",
             "Design studio → Catalog → \"A parent category lists only its own products\" is now on by default. A portal where it was switched off on purpose keeps it off. Switch it off to list everything below a parent again. The app follows the same setting."
-          ]
-        }
-      ]
-    },
-    {
-      "version": "1.96.1",
-      "date": "2026-12-12",
-      "entries": [
-        {
-          "title": "See a warehouse in 3D, and walk to any location",
-          "items": [
-            "A warehouse's page has a new button, See it in 3D. It opens the whole building as a model: every location where the floor plan puts its zone, pallet racking and shelving drawn as they are, and the stock that is in each one right now.",
-            "Turn the building and zoom, or press Walk and go down the aisles. Select any location to see its SKUs, the customer and the units.",
-            "Type a SKU or a location code in Find and every match lights up. Choose one from the list and you are standing in front of it.",
-            "Colour the building four ways: as it looks, what is in use, how many units, or which locations are Prime, reserved for a customer, switched off or holding expired stock.",
-            "A location's page and a zone's page have See it in the building, in 3D, which opens the model on that location or zone.",
-            "The better the floor plan is drawn, the truer the model. A zone with no box on the plan waits past the back wall until you place it."
-          ]
-        },
-        {
-          "title": "Can't be ordered with: categories, many products, or only on its own",
-          "items": [
-            "The Can't be ordered with card on a SKU's Pricing & limits tab is rebuilt. It says in one sentence what the product can't share an order with, and changes save straight away.",
-            "A whole category: keep a product off orders with everything in a category and its sub-categories. Products added to the category later are covered without touching the rule.",
-            "Several products at once: pick as many as you need from the search and save them together, or paste a column of SKU codes. Codes that don't match are named and left in the box to fix.",
-            "Only on its own: tick it and an order with that product can't have any other product. Good for made-to-order or oversized items that always ship separately.",
-            "On the portal, a buyer with an Only on its own product and other things in the cart is told why and the checkout places them as separate orders, one press. They can also take it off the cart.",
-            "A product's card also lists rules set on other products that reach it through its category.",
-            "Help now answers “how do I stop print-on-demand and stocked products mixing on an order” with this card, not with location settings."
           ]
         }
       ]
