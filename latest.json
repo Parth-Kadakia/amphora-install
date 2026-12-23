@@ -1,9 +1,29 @@
 {
-  "version": "1.99.0",
-  "image": "registry.amphoracdn.com/amphora:1.99.0",
+  "version": "1.99.1",
+  "image": "registry.amphoracdn.com/amphora:1.99.1",
   "releasedAt": "2026-12-23",
-  "notes": "Filter any report column, a location report, and Build it fixed · On hand and Available on a customer's SKU list · Work done before the rate card is signed bills at that card · Oversized, overlength and double wide pallet storage · Pallet sizes: Half, Oversized, Euro and your own · Sub-categories on the SKU sheet land where they belong",
+  "notes": "Shelving coded SR-07-19-05 draws as racks in 3D · Delete locations from a spreadsheet",
   "releases": [
+    {
+      "version": "1.99.1",
+      "date": "2026-12-23",
+      "entries": [
+        {
+          "title": "Shelving coded SR-07-19-05 draws as racks in 3D",
+          "items": [
+            "Location codes with a site prefix — SR-07-19-05 — are read as aisle 07, bay 19, level 5, whether the zone is coded SR-07 (the aisle) or SR. They were floor spots in the 3D view and left out of the walk map; now they're shelves on racks."
+          ]
+        },
+        {
+          "title": "Delete locations from a spreadsheet",
+          "items": [
+            "Locations → Delete locations takes a list (one location per row; other columns ignored). Check shows what will be deleted, switched off or refused before anything changes.",
+            "A location nothing ever happened in is deleted. One with history is switched off instead, so its receipts, moves and counts still read. One that still holds stock, a license plate or refill rules, or that the ordering platform's report shows in use, is left alone and says what to do first.",
+            "For one location over the API: DELETE /api/v1/bins/{id}. Every delete and switch-off is in the audit trail."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.99.0",
       "date": "2026-12-23",
@@ -290,19 +310,6 @@
             "Settings → Worlds, the demo world, test links and Open as a test world on a backup have been removed; a new install now goes straight to the dashboard after setup.",
             "Practice, the guided exercises for new hires, ran only in the demo world, so it has been removed too.",
             "Any world already on the server is left as it is on disk — Amphora just no longer starts or opens it."
-          ]
-        }
-      ]
-    },
-    {
-      "version": "1.96.2",
-      "date": "2026-12-14",
-      "entries": [
-        {
-          "title": "A category shows its own products, out of the box",
-          "items": [
-            "Opening a parent category on a client portal now shows its sub-categories and only the products filed on that category, not every product below it. Nothing needs switching on.",
-            "Design studio → Catalog → \"A parent category lists only its own products\" is now on by default. A portal where it was switched off on purpose keeps it off. Switch it off to list everything below a parent again. The app follows the same setting."
           ]
         }
       ]
