@@ -1,9 +1,67 @@
 {
-  "version": "1.99.4",
-  "image": "registry.amphoracdn.com/amphora:1.99.4",
+  "version": "1.99.5",
+  "image": "registry.amphoracdn.com/amphora:1.99.5",
   "releasedAt": "2026-12-23",
-  "notes": "An admin's AI assistant can do everything the admin can · Ask AI about the page you're on · Headings and filters cover the whole list, on every screen · A calmer SKU list that sorts and filters the whole catalog",
+  "notes": "Lists show and count every row · Ask AI sees what your screen shows · Reports: the right totals, for the right people · One stock number everywhere · Reports count stock on pallets and cartons",
   "releases": [
+    {
+      "version": "1.99.5",
+      "date": "2026-12-23",
+      "entries": [
+        {
+          "title": "Lists show and count every row",
+          "items": [
+            "Shipments, Returns, the pack queue and a customer's Orders used to stop at 200, 500 or 10,000 rows without saying so. They now page to the last row, headings sort all of them, and Shipments and Returns have a filter box under every heading.",
+            "Shipped shipments list newest first.",
+            "A downloaded file is the whole list. One too big for a file is refused with the count, so you can split the dates, and never cut short. The same goes for placards and bulk order changes.",
+            "A location's Movements and Ever held count its whole history. Gather says how many jobs there are when it lists only the first dozen.",
+            "A report of locations with what each holds, the portal's shipped usage report and the SLA scorecard answer quickly in a building with years of history.",
+            "A saved report whose sort no longer fits its columns opens again.",
+            "In the client portal, the orders reports, tracking, receipts, inbound shipments and a person's activity cover everything. An order of any age opens by its number, over the API too, and updatedSince no longer misses changes to older orders."
+          ]
+        },
+        {
+          "title": "Ask AI sees what your screen shows",
+          "items": [
+            "On Inventory, Orders, Shipments, Returns, Receiving, Ledger, Audit trail and Billable it reads the same rows, in the same order, on the page you have open, with your filters. It is told how many rows match before it sees any of them.",
+            "Free to sell now takes off what open orders are still owed, as Inventory does, and can go below zero. A product sold in options adds up its options.",
+            "On a cycle count it knows how many lines are left. On an order it knows about printing and transfers when it says whether it can ship.",
+            "Fixed: the SLA scorecard told an assistant nothing was late and still open."
+          ]
+        },
+        {
+          "title": "Reports: the right totals, for the right people",
+          "items": [
+            "Totals and row counts in the report builder cover every row, even when only the first ones are listed, and the report says “First N of M”. A chosen end date includes that whole day, and times are on the warehouse's clock.",
+            "Late means the ship-by day is over, on every screen. An order due today is due today until midnight.",
+            "Cancelled orders no longer count as sales in the ready-made reports, a finished order owes nothing, and work without a price shows as unpriced instead of $0.",
+            "A report published to a client portal now follows each person's own access: someone who sees only their own orders gets only those. Ledger notes and printer names stay with the warehouse.",
+            "Billing reports need a billing role, and sign-in and system reports need an owner or admin, wherever the report is opened, copied, run or scheduled.",
+            "Reports you built can go on a schedule. Who may see the report is checked again each time it is sent.",
+            "Direct mail fees are back on the customer's Reports tab, and the portal's Usage by month counts an order that shipped in parts in the months the parts left."
+          ]
+        },
+        {
+          "title": "One stock number everywhere",
+          "items": [
+            "Counting, transfers, put-away, replenishment, printing, work orders, compliance holds, idle stock, Shopify and file drops now treat stock on pallets and cartons, stock past its stop date and stock in another building the way Inventory does.",
+            "Stock past its stop date is no longer offered for new orders in a portal, and low-stock alerts leave it out.",
+            "Undoing a receipt takes the units off everywhere, including the units received on the ASN.",
+            "Shopify is told what can really be sold: kits that can be built, less what open orders are owed.",
+            "Resolve keeps a case for an order more than 45 days past its ship-by. It used to close it as if it were fixed.",
+            "Marking an order shipped by hand also marks its open shipment as shipped, and an order can't be closed short while a bought label is still live."
+          ]
+        },
+        {
+          "title": "Reports count stock on pallets and cartons",
+          "items": [
+            "Fixed: in the report builder, Stock on hand, a product's On hand and the ledger's Net change left out stock on license plates. They now match the Inventory screen, and so do reports you saved, scheduled or published to a client portal. The dashboard's units on hand is fixed too.",
+            "In Stock on hand, a pallet's or carton's units show at the location where it stands now, and lots past their date read expired or stopped, as on the Inventory screen.",
+            "Ask AI gave wrong stock answers for the same reason. It now also sees On hand and Available on a customer's SKUs, with the filters and order you have on screen, and its totals cover every row instead of the first 200."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.99.4",
       "date": "2026-12-23",
@@ -228,18 +286,6 @@
             "A password reset or invitation link works exactly once, even if it's opened twice at the same moment, for your team and for client portals. A portal's reset link also can't change anything on another portal.",
             "Client portal sign-on: an allowed domain typed as @example.com (or as a whole address) is saved as example.com, the box also adds it on a comma, a space or clicking away, and Save rules keeps one still sitting in the box.",
             "Setting up or changing carrier accounts and ordering platform connections, and a brand's link or credentials for them, needs someone signed in. An API key can still run the syncs and imports."
-          ]
-        }
-      ]
-    },
-    {
-      "version": "1.96.6",
-      "date": "2026-12-15",
-      "entries": [
-        {
-          "title": "Security release, finished",
-          "items": [
-            "Includes everything in 1.96.5, plus a patched version-parsing library inside the image that the release's own security scan flagged. 1.96.5 was never offered as an update, so installs go straight to this one."
           ]
         }
       ]
