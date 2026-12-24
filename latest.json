@@ -1,9 +1,23 @@
 {
-  "version": "1.99.5",
-  "image": "registry.amphoracdn.com/amphora:1.99.5",
-  "releasedAt": "2026-12-23",
-  "notes": "Lists show and count every row · Ask AI sees what your screen shows · Reports: the right totals, for the right people · One stock number everywhere · Reports count stock on pallets and cartons",
+  "version": "1.99.6",
+  "image": "registry.amphoracdn.com/amphora:1.99.6",
+  "releasedAt": "2026-12-24",
+  "notes": "Moving stock that sits on a carton's license plate",
   "releases": [
+    {
+      "version": "1.99.6",
+      "date": "2026-12-24",
+      "entries": [
+        {
+          "title": "Moving stock that sits on a carton's license plate",
+          "items": [
+            "Move & adjust: type the location the stock is in as From, even when it is on a carton's license plate. It used to refuse with \"Only 0 available … scan the plate\". When one plate there holds what you're moving, the units come off that plate. When it's the whole carton, the carton itself moves and keeps its placard.",
+            "It still asks you to scan the plate when two plates in that location could both be the one you're holding.",
+            "On a carton's page, the box beside Move to location… now takes a location as well as a pallet. Typing a location there used to say \"No container\"."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.99.5",
       "date": "2026-12-23",
@@ -270,22 +284,6 @@
           "title": "A draft that's in a kit can be merged",
           "items": [
             "Set up this draft → We already have it now works when the draft is a part of a kit. The real SKU takes its place in each kit, with the same quantity; a kit that already has the real SKU keeps its own line. What merging does lists the kits before you merge."
-          ]
-        }
-      ]
-    },
-    {
-      "version": "1.96.7",
-      "date": "2026-12-15",
-      "entries": [
-        {
-          "title": "Temporary passwords are only for getting in",
-          "items": [
-            "Someone signing in with a temporary password (from Add a team member, Invite several, a welcome email, or an admin setting their password) must choose their own before they can do anything else, on any page or through the API.",
-            "Generated temporary passwords are much harder to guess: two words plus eight characters, like Harbour-Kestrel-7KQ4-M9TX.",
-            "A password reset or invitation link works exactly once, even if it's opened twice at the same moment, for your team and for client portals. A portal's reset link also can't change anything on another portal.",
-            "Client portal sign-on: an allowed domain typed as @example.com (or as a whole address) is saved as example.com, the box also adds it on a comma, a space or clicking away, and Save rules keeps one still sitting in the box.",
-            "Setting up or changing carrier accounts and ordering platform connections, and a brand's link or credentials for them, needs someone signed in. An API key can still run the syncs and imports."
           ]
         }
       ]
