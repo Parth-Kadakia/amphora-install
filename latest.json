@@ -1,9 +1,23 @@
 {
-  "version": "1.99.6",
-  "image": "registry.amphoracdn.com/amphora:1.99.6",
+  "version": "1.99.7",
+  "image": "registry.amphoracdn.com/amphora:1.99.7",
   "releasedAt": "2026-12-24",
-  "notes": "Moving stock that sits on a carton's license plate",
+  "notes": "Upload links for assistants and integrations, and order maximums that hold",
   "releases": [
+    {
+      "version": "1.99.7",
+      "date": "2026-12-24",
+      "entries": [
+        {
+          "title": "Upload links for assistants and integrations, and order maximums that hold",
+          "items": [
+            "An owner's or admin's AI assistant, or an integration, can now add artwork, dielines, fonts and a SKU's pictures and PDFs. It asks Amphora for a one-time upload link and the file goes straight to it.",
+            "Portals: a product's maximum per order, and its ordering limits, now count every line of that product. Two designs of the same item, or the same kit with different picks, used to be counted separately and could go over.",
+            "A link takes one file, for the one place it was made for, within ten minutes, with the permissions of the person who asked. Every link made and used is in the audit trail."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.99.6",
       "date": "2026-12-24",
@@ -254,36 +268,6 @@
             "Undo a receipt lists the recent receipts, newest first, and finds one by SKU code, product name or customer typed in the same box — for when the placard is gone. API: GET /api/v1/inventory/receipts?q=.",
             "Undo a receipt works when the SKU it was received as has since been merged into another: the units are found and taken off as the SKU they became. The receipt shows Merged since — now … on that line.",
             "Improve, in the portal's style and Name tile no longer fail with \"Invalid SVG image\" when the category's picture (or the style's reference) is an SVG, GIF, AVIF or TIFF: it's turned into a PNG first. A file that can't be read as a picture at all says so plainly."
-          ]
-        }
-      ]
-    },
-    {
-      "version": "1.97.0",
-      "date": "2026-12-17",
-      "entries": [
-        {
-          "title": "Locations in use in the ordering platform",
-          "items": [
-            "Stock that lives only in the ordering platform is invisible to Amphora, so a location that looks empty here may be full on the floor. Import the ordering platform's location report (Stock → Locations → Ordering-platform locations) and every location it shows with a product is in use: put-away never suggests it, and nothing of ours can be received, moved, returned or transferred into it. Which product is there isn't kept.",
-            "Each report replaces the last, so a location it shows empty is free again. Stock Amphora already holds in a location in use is left alone. Such locations carry an In use elsewhere badge, and Show locations in use lists them.",
-            "A report that would free more than half the locations in use at once (a cut-off export, the wrong file) is held for a manager to apply or discard; the report in force stays until then.",
-            "Owners and admins can set a folder Amphora watches: drop the report there and it's imported within a minute, then moved to done/ or failed/. Managers are told when a report is held, fails, or gets old."
-          ]
-        },
-        {
-          "title": "Add several kit parts at once; a category picture from its products",
-          "items": [
-            "Kit contents: + Add several under a group opens a list to tick from. Search by code, name or UPC, tick as many as you need (ticks stay while you search again) or Tick all shown, then Add N parts. They join the end of the group, locked and one each.",
-            "Drafts and discontinued SKUs are no longer offered as kit parts. Set a draft up, or merge it into the SKU it really is, first.",
-            "A category's Make a picture has From its products: the pictures of the products in the category (sub-categories included), laid out together on white, as they are, up to 9. Needs no image generation.",
-            "The Customers screen, and its Export CSV, list customers A–Z by name."
-          ]
-        },
-        {
-          "title": "A draft that's in a kit can be merged",
-          "items": [
-            "Set up this draft → We already have it now works when the draft is a part of a kit. The real SKU takes its place in each kit, with the same quantity; a kit that already has the real SKU keeps its own line. What merging does lists the kits before you merge."
           ]
         }
       ]
