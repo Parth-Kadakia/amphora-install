@@ -1,9 +1,29 @@
 {
-  "version": "1.99.7",
-  "image": "registry.amphoracdn.com/amphora:1.99.7",
+  "version": "1.99.8",
+  "image": "registry.amphoracdn.com/amphora:1.99.8",
   "releasedAt": "2026-12-24",
-  "notes": "Upload links for assistants and integrations, and order maximums that hold",
+  "notes": "Portals: a design window for every print product",
   "releases": [
+    {
+      "version": "1.99.8",
+      "date": "2026-12-24",
+      "entries": [
+        {
+          "title": "Portals: a design window for every print product",
+          "items": [
+            "Print products in the portal now open with the buyer's piece large on the right and the uploads, fields and quantity on the left. It works for cartons, cards and flyers, shirts and jerseys, caps and other decorated pieces, and the printed part of a kit.",
+            "Cartons show in 3D: upload the art and the flat sheet folds itself up into the finished box. Shirts show front and back, and caps show the front, in the product's colour with every print in place. Everything has a flat proof with zoom and full screen. A file can be dropped straight onto the window.",
+            "Cartons on an ArtiosCAD dieline can take a picture for each side: the buyer clicks a side of the box and adds one, and Amphora makes the print-ready sheet. Setting it up is one choice beside the dieline: a picture for each side, one file for the whole box, or let the buyer choose. Cartons already set up now let the buyer choose.",
+            "Adding a dieline puts the artwork box on for you, so the product is ready for the buyer's art.",
+            "A carton with no photo shows its own box on the catalog card, drawn from its dieline.",
+            "Fixed: some cartons folded up wrong in 3D, with flaps left open or panels showing through each other. A carton made of two sheets now shows as one glued-up box.",
+            "The catalog card of a product that needs the buyer's art or details opens the product. Its quick-add button used to put it in the cart without them.",
+            "The cart says \"your artwork\" for an uploaded file. It used to show the file's id.",
+            "Security: an artwork file built to overload the server is refused, wherever it is uploaded, and checking a heavy file no longer slows anyone else down."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.99.7",
       "date": "2026-12-24",
@@ -251,23 +271,6 @@
           "items": [
             "A SKU whose only artwork is a PDF (a sticker, a label, a flyer) can show it in the portal: drop the PDF on the SKU's Images tab and its first page joins the images as a picture, while the PDF is filed in the documents as before. For a PDF already filed, Use as picture next to it puts page 1 on the SKU's images at once.",
             "Dropping a file that's already there now says whether it's already among the images or the documents."
-          ]
-        }
-      ]
-    },
-    {
-      "version": "1.98.0",
-      "date": "2026-12-17",
-      "entries": [
-        {
-          "title": "Location on/off by scan · a damaged pallet in one step · find and undo any receipt",
-          "items": [
-            "Scan → Location on/off: scan a location to see whether it's active and what's in it, then Deactivate or Activate it — or scan it again to flip it. A location still holding stock or a license plate isn't switched off. Warehouse leads and managers switch; anyone can look.",
-            "A license plate's page has Status of everything on it: Change status… sets the whole pallet (and the cartons on it) to Damaged, Quarantine, Hold or Available again, with a reason and a note. Recalled, expired and returned stock keeps its own status, and stock that open orders have reserved isn't taken. Receivers can set a pallet aside; releasing it is for a lead or manager. API: POST /api/v1/containers/{id}/status.",
-            "Receiving a pallet that arrives damaged: Arrives as on the Receive desk (Pallet) books everything on it as Damaged, Quarantine or Hold. Item by item and the receiving CSV take Damaged too. New reasons: Damaged on arrival, Damage found in the warehouse.",
-            "Undo a receipt lists the recent receipts, newest first, and finds one by SKU code, product name or customer typed in the same box — for when the placard is gone. API: GET /api/v1/inventory/receipts?q=.",
-            "Undo a receipt works when the SKU it was received as has since been merged into another: the units are found and taken off as the SKU they became. The receipt shows Merged since — now … on that line.",
-            "Improve, in the portal's style and Name tile no longer fail with \"Invalid SVG image\" when the category's picture (or the style's reference) is an SVG, GIF, AVIF or TIFF: it's turned into a PNG first. A file that can't be read as a picture at all says so plainly."
           ]
         }
       ]
