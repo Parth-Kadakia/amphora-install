@@ -1,9 +1,23 @@
 {
-  "version": "1.99.13",
-  "image": "registry.amphoracdn.com/amphora:1.99.13",
+  "version": "1.99.14",
+  "image": "registry.amphoracdn.com/amphora:1.99.14",
   "releasedAt": "2026-12-28",
-  "notes": "Print every placard from a receiving file",
+  "notes": "Every receiving file in one place",
   "releases": [
+    {
+      "version": "1.99.14",
+      "date": "2026-12-28",
+      "entries": [
+        {
+          "title": "Every receiving file in one place",
+          "items": [
+            "Receiving → Receiving files lists every CSV or Excel file received: who, when, rows and units. Search by file name, person, receipt, SKU or customer.",
+            "Open a file to see each receipt it made, where the goods are now and what's been undone. Print its placards from there or from the list.",
+            "Files are now kept, so you can download the rows again as a CSV. Files received before this update are listed, but can't be downloaded."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.99.13",
       "date": "2026-12-28",
@@ -198,50 +212,6 @@
             "Fixed: in the report builder, Stock on hand, a product's On hand and the ledger's Net change left out stock on license plates. They now match the Inventory screen, and so do reports you saved, scheduled or published to a client portal. The dashboard's units on hand is fixed too.",
             "In Stock on hand, a pallet's or carton's units show at the location where it stands now, and lots past their date read expired or stopped, as on the Inventory screen.",
             "Ask AI gave wrong stock answers for the same reason. It now also sees On hand and Available on a customer's SKUs, with the filters and order you have on screen, and its totals cover every row instead of the first 200."
-          ]
-        }
-      ]
-    },
-    {
-      "version": "1.99.4",
-      "date": "2026-12-23",
-      "entries": [
-        {
-          "title": "An admin's AI assistant can do everything the admin can",
-          "items": [
-            "Claude or ChatGPT connected by an owner or admin can now create people, change roles, set up portal logins, webhooks and integrations, run imports and bulk changes, and refund payments. Everyone else's assistant still only reads.",
-            "To switch this on, disconnect Amphora in the AI app, connect it again and press Allow. The screen lists what is new; a connection you don't renew keeps the old limits.",
-            "Creating SKUs works properly: the assistant finds the right form and sees all of it, and can make up to 300 changes in ten minutes instead of 30.",
-            "Sign-in, API keys, security settings, the mail server, the web address, backups, updates, the license and making another owner stay with a signed-in person. Each change is in the audit trail, marked as made by an assistant."
-          ]
-        },
-        {
-          "title": "Ask AI about the page you're on",
-          "items": [
-            "With an AI connected, every screen has an Ask AI button at the top. Ask for a report, a number or a list: “on-hand report by customer”, “which orders are late?”.",
-            "Reports come back as a table with real totals worked out by Amphora, to download as CSV or open in the report builder.",
-            "It reads what your role can open and never changes anything. Each question is in the audit trail.",
-            "The question and the data looked up go to your AI provider. It is on where Ask about a record is on; owners and admins can switch it off under Settings → Integrations → AI assistant."
-          ]
-        },
-        {
-          "title": "Headings and filters cover the whole list, on every screen",
-          "items": [
-            "Clicking a heading sorts every row, not just the page on screen: Inventory, Receiving, License plates, Orders, Locations, a customer's Activity, and the Ledger, Audit trail, Billable, Destructions, Locations, Draft SKUs, Expiring, Demand and Low stock reports.",
-            "The boxes under the headings on Inventory, Receiving, License plates and Activity look through every page. They used to say nothing matched when the row was on another one.",
-            "SKUs (all customers) and Customers are now tables you can sort and filter by any column.",
-            "Export CSV on Inventory, Receiving, License plates, SKUs, Customers, Audit trail and Billable holds the rows you filtered to.",
-            "Locations has one Find box, for a location, SKU, lot or pallet. Find and Occupied only now cover the whole building. Export, bulk edit and Delete locations are under Tools.",
-            "Tidier screens: one Import button on Customers, one Save on a location's settings, Shipping system files at the top of Shipments, and delete only on categories that can be deleted."
-          ]
-        },
-        {
-          "title": "A calmer SKU list that sorts and filters the whole catalog",
-          "items": [
-            "Customer → SKUs and Kits: the rows of buttons are now two, Import and Tools, each listing what it holds and what it does. New SKU stays where it was.",
-            "Clicking a heading sorts every SKU the customer has. It used to sort only the 100 on screen.",
-            "More ways to narrow the list: a box under every column, In stock / None on hand / Low stock / Backordered, and what's missing — a category, a picture, a barcode or a price. Search finds barcodes too. There is no Filter button to press.",
-            "Export CSV holds exactly what the list shows. It used to ignore the category you had picked, and to include kits on the SKUs page."
           ]
         }
       ]
