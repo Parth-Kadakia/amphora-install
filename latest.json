@@ -1,9 +1,27 @@
 {
-  "version": "1.99.10",
-  "image": "registry.amphoracdn.com/amphora:1.99.10",
+  "version": "1.99.11",
+  "image": "registry.amphoracdn.com/amphora:1.99.11",
   "releasedAt": "2026-12-28",
-  "notes": "Portals: product photos that suit dark mode",
+  "notes": "Internal orders",
   "releases": [
+    {
+      "version": "1.99.11",
+      "date": "2026-12-28",
+      "entries": [
+        {
+          "title": "Internal orders",
+          "items": [
+            "Mark an order internal when it's for you, not the customer. Unless you choose to charge them, it has no charges and they never see it: not on their portal, reports, emails or invoice. Charge them and it's an ordinary order.",
+            "Give the day you need it in hand. Amphora works back from the carrier's travel time to the day it has to leave, and warns you when that's too tight.",
+            "Add your own Job # to an internal order, or several, now or later. It shows on the order, the orders list and the pick queue, and you can search by it. It's optional, and the customer never sees it.",
+            "Mark an order that's already placed from its page, even a shipped one, until its charges are on an issued invoice. The charges come off or go on with your choice.",
+            "Turn on Internal orders for a portal user group and your own people are asked at checkout whether the order is for you or for the customer. The customer doesn't see that group or its people, who sign in with a password rather than the customer's single sign-on.",
+            "Orders and the pick queue show an Internal badge with the day it's needed, and can show internal orders only. Reports → Internal orders adds up what you used from each customer's stock.",
+            "The SLA scorecard leaves out internal orders the customer isn't charged for."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.99.10",
       "date": "2026-12-28",
@@ -225,26 +243,6 @@
           "title": "Speed cells draw on their shelf in 3D",
           "items": [
             "A speed-cell code like SR-14-37-01-A-01 reads as aisle 14, bay 37, level 1, cell A-01: the cells stand side by side on that shelf of the rack instead of as floor spots."
-          ]
-        }
-      ]
-    },
-    {
-      "version": "1.99.1",
-      "date": "2026-12-23",
-      "entries": [
-        {
-          "title": "Shelving coded SR-07-19-05 draws as racks in 3D",
-          "items": [
-            "Location codes with a site prefix — SR-07-19-05 — are read as aisle 07, bay 19, level 5, whether the zone is coded SR-07 (the aisle) or SR. They were floor spots in the 3D view and left out of the walk map; now they're shelves on racks."
-          ]
-        },
-        {
-          "title": "Delete locations from a spreadsheet",
-          "items": [
-            "Locations → Delete locations takes a list (one location per row; other columns ignored). Check shows what will be deleted, switched off or refused before anything changes.",
-            "A location nothing ever happened in is deleted. One with history is switched off instead, so its receipts, moves and counts still read. One that still holds stock, a license plate or refill rules, or that the ordering platform's report shows in use, is left alone and says what to do first.",
-            "For one location over the API: DELETE /api/v1/bins/{id}. Every delete and switch-off is in the audit trail."
           ]
         }
       ]
