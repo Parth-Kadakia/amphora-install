@@ -1,9 +1,24 @@
 {
-  "version": "1.99.9",
-  "image": "registry.amphoracdn.com/amphora:1.99.9",
-  "releasedAt": "2026-12-24",
-  "notes": "Print products anyone can set up · Artwork files up to 100 MB",
+  "version": "1.99.10",
+  "image": "registry.amphoracdn.com/amphora:1.99.10",
+  "releasedAt": "2026-12-28",
+  "notes": "Portals: product photos that suit dark mode",
   "releases": [
+    {
+      "version": "1.99.10",
+      "date": "2026-12-28",
+      "entries": [
+        {
+          "title": "Portals: product photos that suit dark mode",
+          "items": [
+            "On a dark portal, a product photo taken on white shows without its white box. The product stands in a soft light, a dark product gets a glow so it doesn't disappear, and a shadow stays a shadow. A photo with a real scene behind it, or a white product that can't be told from its background, shows as it is. The uploaded photo isn't changed.",
+            "When a buyer switches a light portal to dark, the logo's white box goes too, and its black or navy lettering turns light.",
+            "Fixed: on the Flat and Minimal card styles, rounded corners cut the last letter off \"In stock\".",
+            "Fixed: the Band page title no longer runs under the filters beside it."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.99.9",
       "date": "2026-12-24",
@@ -230,62 +245,6 @@
             "Locations → Delete locations takes a list (one location per row; other columns ignored). Check shows what will be deleted, switched off or refused before anything changes.",
             "A location nothing ever happened in is deleted. One with history is switched off instead, so its receipts, moves and counts still read. One that still holds stock, a license plate or refill rules, or that the ordering platform's report shows in use, is left alone and says what to do first.",
             "For one location over the API: DELETE /api/v1/bins/{id}. Every delete and switch-off is in the audit trail."
-          ]
-        }
-      ]
-    },
-    {
-      "version": "1.99.0",
-      "date": "2026-12-23",
-      "entries": [
-        {
-          "title": "Filter any report column, a location report, and Build it fixed",
-          "items": [
-            "Every column of a report's results has a filter box under its heading: text matches any part, numbers, money and dates also take > < >= <= =. The count reads “2 of 5 rows”. In the builder and on reports given to a portal.",
-            "Locations (Report on → All tables) lists every location, empty ones too, with its type, pallet size, zone, rules and limits — and now what it holds: units, SKUs, customers, empty or not, last movement. Filter on location type, or summarise by it.",
-            "Reports in plain words: Build it no longer fails with “Enum value 'count' does not match declared type”. The AI provider stopped accepting the report form Amphora sent; the form is fixed and checked by a test."
-          ]
-        },
-        {
-          "title": "On hand and Available on a customer's SKU list",
-          "items": [
-            "Customer → SKUs shows On hand and Available for every SKU, the same numbers as the SKU's Inventory tab. Available is what's free to promise: units in Available status, less what open orders hold and what backorders are owed. It turns red at 0 or below.",
-            "Both columns sort, so the empty and the owed come to the top in one click. A kit holds no stock of its own and shows —."
-          ]
-        },
-        {
-          "title": "Work done before the rate card is signed bills at that card",
-          "items": [
-            "Receive for a new client before their contract is signed: the work is counted as it happens, and when you assign their first rate card every fee not yet on an invoice takes that card's rates at once.",
-            "Customer → Billing says how many earlier fees that priced, since when, and the total. The fee stream and its CSV then carry dollars, for clients you bill outside Amphora too.",
-            "A later card never changes a price already set, and fees already on an invoice are left as billed."
-          ]
-        },
-        {
-          "title": "Oversized, overlength and double wide pallet storage",
-          "items": [
-            "Rate cards have three new storage fees: Oversized pallet, Overlength pallet and Double wide pallet, each per occupied position a month.",
-            "Tag a pallet position Oversized, Overlength or Double wide (Overlength and Double wide are new pallet sizes), and it bills at that fee. Every other position bills at the pallet fee.",
-            "Invoices, the customer's Reports tab and the portal's fees page show a storage line for each size. A card that leaves one of the three at $0 bills those positions at the pallet fee (noted for staff in the line's detail, not on the client's invoice)."
-          ]
-        },
-        {
-          "title": "Pallet sizes: Half, Oversized, Euro and your own",
-          "items": [
-            "Settings → General → Pallet sizes: Standard, Half, Quarter, Oversized, Euro, Display, Overlength and Double wide to start with. Add your own, rename, switch off, reorder, give each a size in inches, and tick which other sizes each also fits in.",
-            "Tag a pallet position with the size it takes: on its Location settings, many at once from Stock → Locations (tick them, then Pallet size → Set), or with the pallet_size column of the locations spreadsheet. Sized positions carry a badge, and Stock → Locations filters by size.",
-            "Say a pallet's size on the Receive desk (Pallet), in Scan mode beside New pallet, or later on the pallet's own page. Once said, a manager changes or clears it.",
-            "Put-away offers a pallet the positions of its own size first, then the sizes it also fits in, never one it doesn't. Or choose Treat them all the same, and every size it fits ranks alike.",
-            "Moving a pallet to a position it doesn't fit, or receiving it straight into one, is refused with both sizes named. A manager can go ahead anyway, and that's in the audit log. No size on either side means any; loose stock and cartons aren't affected."
-          ]
-        },
-        {
-          "title": "Sub-categories on the SKU sheet land where they belong",
-          "items": [
-            "In the categories column, a sub-category can be written from any level whose name is unique: Makeup > Lipsticks finds Brand > Makeup > Lipsticks instead of making a second, top-level Makeup. Missing levels are made under the deepest level that matches.",
-            "A name that sits in more than one place (Apparel under Fitness and under Outlet) is never guessed: the row says to write the full path.",
-            "Checking a file now lists every category the import would make, before anything changes.",
-            "Several categories in one cell can be separated by ; or | — in the SKU import and the Reorganize spreadsheet alike. The Reorganize spreadsheet and the Categories import read sub-category paths the same way."
           ]
         }
       ]
