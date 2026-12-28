@@ -1,9 +1,26 @@
 {
-  "version": "1.99.11",
-  "image": "registry.amphoracdn.com/amphora:1.99.11",
+  "version": "1.99.12",
+  "image": "registry.amphoracdn.com/amphora:1.99.12",
   "releasedAt": "2026-12-28",
-  "notes": "Internal orders",
+  "notes": "Products sold in packs, made clear",
   "releases": [
+    {
+      "version": "1.99.12",
+      "date": "2026-12-28",
+      "entries": [
+        {
+          "title": "Products sold in packs, made clear",
+          "items": [
+            "A product sold by the pack is counted in packs on the portal: the box says 1 pack with 5 pieces under it, not 5. The price, stock, price breaks, cart, orders, emails and approvals read the same way: 2 packs (10 pieces).",
+            "A product sold by the piece no longer mentions packs, and its cart line steps by one.",
+            "On a SKU's Pricing & limits, one question replaces the pack settings: How do buyers order this? By the piece, By the pack, or Either. The line under it shows what a buyer picks and what you ship.",
+            "By the pack is now a rule everywhere buyers order: checkout, bulk checkout, the phone app, the client API and changes to a waiting order. A broken pack is refused, with the quantities that work. Orders your staff enter aren't held to it.",
+            "The SKU page warns you when stock is set to be counted in packs and buyers order by the pack too, which would make 2 mean 10. One click puts it right.",
+            "Fixed: product cards showed the price of one piece as the price of a pack."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.99.11",
       "date": "2026-12-28",
@@ -224,25 +241,6 @@
           "items": [
             "Receiving in cartons (or packs, pallets) takes + Loose pieces for the short one: 3 cartons of 12 + 5 loose books 41 units as one receipt, one license plate and one placard for the total — no second receipt as Each.",
             "It reads \"3 cartons × 12 + 5 loose\" on the ledger, the receipt and the client's Receipts report. An ASN line whose expected quantity isn't whole cartons offers \"receive as 4 cartons of 24 + 4 loose\" in one tap. The receiving CSV takes a loose column."
-          ]
-        }
-      ]
-    },
-    {
-      "version": "1.99.2",
-      "date": "2026-12-23",
-      "entries": [
-        {
-          "title": "A filter under every column of every table",
-          "items": [
-            "Every table now has a filter box under each column heading: type part of the text, several values with commas, >, <, = for numbers and dates, or — for empty cells. Boxes in several columns all have to match.",
-            "Reports that page — Locations, Audit trail, Billable activity, Demand, Expiring lots, Low stock, Draft SKUs and Destructions — filter every row, not just the page on screen; Locations, Demand, Expiring lots, Low stock and the ledger export exactly the filtered rows. The stock ledger adds When and Qty to its column searches."
-          ]
-        },
-        {
-          "title": "Speed cells draw on their shelf in 3D",
-          "items": [
-            "A speed-cell code like SR-14-37-01-A-01 reads as aisle 14, bay 37, level 1, cell A-01: the cells stand side by side on that shelf of the rack instead of as floor spots."
           ]
         }
       ]
