@@ -1,9 +1,23 @@
 {
-  "version": "1.99.12",
-  "image": "registry.amphoracdn.com/amphora:1.99.12",
+  "version": "1.99.13",
+  "image": "registry.amphoracdn.com/amphora:1.99.13",
   "releasedAt": "2026-12-28",
-  "notes": "Products sold in packs, made clear",
+  "notes": "Print every placard from a receiving file",
   "releases": [
+    {
+      "version": "1.99.13",
+      "date": "2026-12-28",
+      "entries": [
+        {
+          "title": "Print every placard from a receiving file",
+          "items": [
+            "After a CSV import on the Receive desk, one button prints the placards for everything it received: one 4 × 6 page per row, in the file's order.",
+            "The last five files stay listed under the import, so you can print them later or again. Files received before this update are there too.",
+            "Undone receipts are left out, and goods that moved on their license plate print where they are now."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.99.12",
       "date": "2026-12-28",
@@ -228,19 +242,6 @@
             "Clicking a heading sorts every SKU the customer has. It used to sort only the 100 on screen.",
             "More ways to narrow the list: a box under every column, In stock / None on hand / Low stock / Backordered, and what's missing — a category, a picture, a barcode or a price. Search finds barcodes too. There is no Filter button to press.",
             "Export CSV holds exactly what the list shows. It used to ignore the category you had picked, and to include kits on the SKUs page."
-          ]
-        }
-      ]
-    },
-    {
-      "version": "1.99.3",
-      "date": "2026-12-23",
-      "entries": [
-        {
-          "title": "A partial carton on the same receipt",
-          "items": [
-            "Receiving in cartons (or packs, pallets) takes + Loose pieces for the short one: 3 cartons of 12 + 5 loose books 41 units as one receipt, one license plate and one placard for the total — no second receipt as Each.",
-            "It reads \"3 cartons × 12 + 5 loose\" on the ledger, the receipt and the client's Receipts report. An ASN line whose expected quantity isn't whole cartons offers \"receive as 4 cartons of 24 + 4 loose\" in one tap. The receiving CSV takes a loose column."
           ]
         }
       ]
