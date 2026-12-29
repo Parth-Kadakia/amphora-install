@@ -1,9 +1,23 @@
 {
-  "version": "1.99.18",
-  "image": "registry.amphoracdn.com/amphora:1.99.18",
+  "version": "1.99.19",
+  "image": "registry.amphoracdn.com/amphora:1.99.19",
   "releasedAt": "2026-12-29",
-  "notes": "Departments for internal orders, and a tidier Scan screen",
+  "notes": "Scan mode points to the right label",
   "releases": [
+    {
+      "version": "1.99.19",
+      "date": "2026-12-29",
+      "entries": [
+        {
+          "title": "Scan mode points to the right label",
+          "items": [
+            "Scan → Move, Status and Adjust: scan a location and an item, and when the item is there on labelled pallets or cartons, the screen lists the labels to scan or tap. Before, it said there was none in that location.",
+            "Scanning a pallet's label right after the location it stands in now takes that pallet. Before, it was read as the place to move to.",
+            "After a whole pallet or carton moved, a screen or a connected system could go on seeing it in its old location until something else changed. It's now up to date right away."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.99.18",
       "date": "2026-12-29",
@@ -151,34 +165,6 @@
             "When a buyer switches a light portal to dark, the logo's white box goes too, and its black or navy lettering turns light.",
             "Fixed: on the Flat and Minimal card styles, rounded corners cut the last letter off \"In stock\".",
             "Fixed: the Band page title no longer runs under the filters beside it."
-          ]
-        }
-      ]
-    },
-    {
-      "version": "1.99.9",
-      "date": "2026-12-24",
-      "entries": [
-        {
-          "title": "Print products anyone can set up",
-          "items": [
-            "Add a print product, on the SKUs page, sets up a carton, a flyer or card, or a shirt or cap from a few plain questions. Drop in a carton's dieline and it folds up on the screen before anything is saved. Choose a shirt from stock and its sizes come along.",
-            "Try it as a buyer opens a draft print product's real portal page for owners, admins and managers: send test art, turn the box around, check the proof. Nothing can be ordered from there, and buyers can't open it.",
-            "Make another like this, on a print product's Print tab, sets up a new one from one that works. Give it a name, a code and, for a carton, the new dieline. The design, who sends the art, price, limits, categories, sizes and who sees it come along. It starts as a draft.",
-            "The Print tab opens with a short list in plain words: what is done, what is missing and what to check, such as a price of $0.00 or no user group that can see it.",
-            "Put it on the portal does what it says, sizes included, and Take it off the portal undoes it. The list advises; the person setting it up decides.",
-            "Security: a buyer can no longer open the dieline, proof or team sheet of a print product their catalog doesn't show them, such as a draft.",
-            "Security: a user group whose saved rules can't be read now sees and orders nothing until an admin saves it again. Before, it fell back to the open defaults.",
-            "Security: a dieline file built to stall the server is refused quickly, and very detailed dielines now load."
-          ]
-        },
-        {
-          "title": "Artwork files up to 100 MB",
-          "items": [
-            "Print files, art for a side or an area, logos and dielines can be up to 100 MB, in the portal, in Amphora and through the API. About 30 MB was the most that got through before.",
-            "A file that is too big is refused with a message before it is sent.",
-            "Files over 30 MB are taken two at a time, so several at once can't slow the server down. The rest wait their turn.",
-            "If a reverse proxy such as nginx sits in front of Amphora, let it pass 101 MB too (in nginx: client_max_body_size 101m)."
           ]
         }
       ]
