@@ -1,9 +1,23 @@
 {
-  "version": "1.99.19",
-  "image": "registry.amphoracdn.com/amphora:1.99.19",
+  "version": "1.99.20",
+  "image": "registry.amphoracdn.com/amphora:1.99.20",
   "releasedAt": "2026-12-29",
-  "notes": "Scan mode points to the right label",
+  "notes": "Pallet labels scan as the pallet",
   "releases": [
+    {
+      "version": "1.99.20",
+      "date": "2026-12-29",
+      "entries": [
+        {
+          "title": "Pallet labels scan as the pallet",
+          "items": [
+            "The placards from Many pallets, and from any receipt on its own license plate, now have the pallet's or carton's code as the big barcode. Before, the big barcode was the item, so scanning the label brought up the item. The item's barcode is now small at the foot.",
+            "Picking, packing, counting and putting back still take the item's barcode. Scan the pallet's there and the screen says to scan the small one at the bottom.",
+            "Labels already printed: reprint them, or in Scan mode scan the small receipt barcode (RCV-) at the foot. It now finds the pallet."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.99.19",
       "date": "2026-12-29",
@@ -150,21 +164,6 @@
             "Turn on Internal orders for a portal user group and your own people are asked at checkout whether the order is for you or for the customer. The customer doesn't see that group or its people, who sign in with a password rather than the customer's single sign-on.",
             "Orders and the pick queue show an Internal badge with the day it's needed, and can show internal orders only. Reports → Internal orders adds up what you used from each customer's stock.",
             "The SLA scorecard leaves out internal orders the customer isn't charged for."
-          ]
-        }
-      ]
-    },
-    {
-      "version": "1.99.10",
-      "date": "2026-12-28",
-      "entries": [
-        {
-          "title": "Portals: product photos that suit dark mode",
-          "items": [
-            "On a dark portal, a product photo taken on white shows without its white box. The product stands in a soft light, a dark product gets a glow so it doesn't disappear, and a shadow stays a shadow. A photo with a real scene behind it, or a white product that can't be told from its background, shows as it is. The uploaded photo isn't changed.",
-            "When a buyer switches a light portal to dark, the logo's white box goes too, and its black or navy lettering turns light.",
-            "Fixed: on the Flat and Minimal card styles, rounded corners cut the last letter off \"In stock\".",
-            "Fixed: the Band page title no longer runs under the filters beside it."
           ]
         }
       ]
