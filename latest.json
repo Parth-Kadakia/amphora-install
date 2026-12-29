@@ -1,9 +1,29 @@
 {
-  "version": "1.99.17",
-  "image": "registry.amphoracdn.com/amphora:1.99.17",
+  "version": "1.99.18",
+  "image": "registry.amphoracdn.com/amphora:1.99.18",
   "releasedAt": "2026-12-29",
-  "notes": "Break deliveries onto pallets, drive them between buildings, and check what really fits",
+  "notes": "Departments for internal orders, and a tidier Scan screen",
   "releases": [
+    {
+      "version": "1.99.18",
+      "date": "2026-12-29",
+      "entries": [
+        {
+          "title": "Departments for internal orders, and a tidier Scan screen",
+          "items": [
+            "Say which department an internal order goes to. Keep the list under Settings → Departments: a name, where to leave it, and an address if it isn't in your building. Choosing one fills in the ship-to, and it shows on the order, the pick queue, the pick slip and the pack station. Customers never see it.",
+            "Your own people can choose a department at portal checkout too, and Orders and Reports → Internal orders can be filtered by it.",
+            "Scan mode has a shorter top: the title, one row for the other stations, and the scan box right below. Light or dark and Location on/off are under Options.",
+            "When a location can't take something, the message says what to do: \"Only 14 of the 193 can go in B-01-01. Put 14 there and the rest in another location.\" Scan → Move has a button that fills that in, and lists other locations to tap.",
+            "Moving a whole pallet or carton shows how many units are on it. The quantity box is gone there, because it was never used, and Move only some of it takes a part without a barcode. From and To no longer overlap on a small phone.",
+            "Spanish is one button now, Español, at the top of Scan, Driver and the Receive desk. Tap it again to go back to English.",
+            "Where to put it: a product with stock on a truck no longer offers IN-TRANSIT as a place to receive or move it to.",
+            "Client API: a customer's developer can list the carriers and services their orders may use, with GET /carriers.",
+            "The Spanish wording uses the words a warehouse uses. Stock on hold reads Retenido, recalled stock reads Retirado del mercado, picking is Surtir everywhere, and a batch of orders is no longer called a lote. The whole list has been through a line-by-line review."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.99.17",
       "date": "2026-12-29",
@@ -159,26 +179,6 @@
             "A file that is too big is refused with a message before it is sent.",
             "Files over 30 MB are taken two at a time, so several at once can't slow the server down. The rest wait their turn.",
             "If a reverse proxy such as nginx sits in front of Amphora, let it pass 101 MB too (in nginx: client_max_body_size 101m)."
-          ]
-        }
-      ]
-    },
-    {
-      "version": "1.99.8",
-      "date": "2026-12-24",
-      "entries": [
-        {
-          "title": "Portals: a design window for every print product",
-          "items": [
-            "Print products in the portal now open with the buyer's piece large on the right and the uploads, fields and quantity on the left. It works for cartons, cards and flyers, shirts and jerseys, caps and other decorated pieces, and the printed part of a kit.",
-            "Cartons show in 3D: upload the art and the flat sheet folds itself up into the finished box. Shirts show front and back, and caps show the front, in the product's colour with every print in place. Everything has a flat proof with zoom and full screen. A file can be dropped straight onto the window.",
-            "Cartons on an ArtiosCAD dieline can take a picture for each side: the buyer clicks a side of the box and adds one, and Amphora makes the print-ready sheet. Setting it up is one choice beside the dieline: a picture for each side, one file for the whole box, or let the buyer choose. Cartons already set up now let the buyer choose.",
-            "Adding a dieline puts the artwork box on for you, so the product is ready for the buyer's art.",
-            "A carton with no photo shows its own box on the catalog card, drawn from its dieline.",
-            "Fixed: some cartons folded up wrong in 3D, with flaps left open or panels showing through each other. A carton made of two sheets now shows as one glued-up box.",
-            "The catalog card of a product that needs the buyer's art or details opens the product. Its quick-add button used to put it in the cart without them.",
-            "The cart says \"your artwork\" for an uploaded file. It used to show the file's id.",
-            "Security: an artwork file built to overload the server is refused, wherever it is uploaded, and checking a heavy file no longer slows anyone else down."
           ]
         }
       ]
