@@ -1,9 +1,22 @@
 {
-  "version": "1.99.15",
-  "image": "registry.amphoracdn.com/amphora:1.99.15",
+  "version": "1.99.16",
+  "image": "registry.amphoracdn.com/amphora:1.99.16",
   "releasedAt": "2026-12-29",
-  "notes": "Hand over in-house orders without a tracking number",
+  "notes": "Security update: install this one right away",
   "releases": [
+    {
+      "version": "1.99.16",
+      "date": "2026-12-29",
+      "entries": [
+        {
+          "title": "Security update: install this one right away",
+          "items": [
+            "Warehouse pages now check who is asking before anything is prepared. Before this, a specially made request could read some pages without the right role, or without signing in.",
+            "Roles that open only a few pages can now set up two-factor when the install requires it for everyone."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.99.15",
       "date": "2026-12-29",
@@ -155,20 +168,6 @@
             "An owner's or admin's AI assistant, or an integration, can now add artwork, dielines, fonts and a SKU's pictures and PDFs. It asks Amphora for a one-time upload link and the file goes straight to it.",
             "Portals: a product's maximum per order, and its ordering limits, now count every line of that product. Two designs of the same item, or the same kit with different picks, used to be counted separately and could go over.",
             "A link takes one file, for the one place it was made for, within ten minutes, with the permissions of the person who asked. Every link made and used is in the audit trail."
-          ]
-        }
-      ]
-    },
-    {
-      "version": "1.99.6",
-      "date": "2026-12-24",
-      "entries": [
-        {
-          "title": "Moving stock that sits on a carton's license plate",
-          "items": [
-            "Move & adjust: type the location the stock is in as From, even when it is on a carton's license plate. It used to refuse with \"Only 0 available … scan the plate\". When one plate there holds what you're moving, the units come off that plate. When it's the whole carton, the carton itself moves and keeps its placard.",
-            "It still asks you to scan the plate when two plates in that location could both be the one you're holding.",
-            "On a carton's page, the box beside Move to location… now takes a location as well as a pallet. Typing a location there used to say \"No container\"."
           ]
         }
       ]
