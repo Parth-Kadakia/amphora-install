@@ -1,9 +1,34 @@
 {
-  "version": "1.99.16",
-  "image": "registry.amphoracdn.com/amphora:1.99.16",
+  "version": "1.99.17",
+  "image": "registry.amphoracdn.com/amphora:1.99.17",
   "releasedAt": "2026-12-29",
-  "notes": "Security update: install this one right away",
+  "notes": "Break deliveries onto pallets, drive them between buildings, and check what really fits",
   "releases": [
+    {
+      "version": "1.99.17",
+      "date": "2026-12-29",
+      "entries": [
+        {
+          "title": "Break deliveries onto pallets, drive them between buildings, and check what really fits",
+          "items": [
+            "The scan screens and the Receive desk can be read in Spanish. An owner or admin offers it under Settings → General, after somebody who speaks Spanish has read the wording, and then each person chooses for themselves.",
+            "The packing screen fits a phone: the boxes and their buttons no longer run off the side.",
+            "Counts can start themselves. On a client's page, or on Cycle counts for a client or a zone, choose weekly, monthly or every three months and the first date. The sheet is made on the day, and nothing is locked unless you ask for it.",
+            "Receive desk → Many pallets: say how many units came in and how many go on a pallet. 1,000 at 200 makes five pallets, each with its own license plate, and one button prints all the placards.",
+            "Scan mode → Driver: scan a pallet to load it on a truck, then scan it and the location where it lands. On the way its stock is on hold, and orders waiting for it are filled when it arrives.",
+            "A recall or a suspect case now also takes stock that is between two buildings. It lands as recalled, and no order is filled from it.",
+            "A recall now also takes stock that is past its stop date or expiry. Before, that stock was left as it was, and orders from before the stop date could still be picked from it.",
+            "Stock put on hold while it is on the way stays on hold when it lands.",
+            "A temporary password, or two-factor still to set up, now also stops the portal preview, the dock board and the label designer.",
+            "A new Driver role signs in to that one screen and sees nothing else. A username and PIN is enough.",
+            "Stock → Locations: choosing a zone now also lists the locations numbered as that zone's but set up in another one, such as the reserve levels above an aisle. Each is marked with its zone, and one click leaves them out.",
+            "A new Full column shows how full each location is, by space or weight. Filter for empty, half free, some space left or full.",
+            "Receiving and moving now check an item's real length, width and height, not only the total space. Something too long for a shelf is refused, and put-away doesn't suggest it.",
+            "Managers can put it there anyway, and the override is kept in the audit log. A weight limit can't be overridden."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.99.16",
       "date": "2026-12-29",
@@ -154,20 +179,6 @@
             "The catalog card of a product that needs the buyer's art or details opens the product. Its quick-add button used to put it in the cart without them.",
             "The cart says \"your artwork\" for an uploaded file. It used to show the file's id.",
             "Security: an artwork file built to overload the server is refused, wherever it is uploaded, and checking a heavy file no longer slows anyone else down."
-          ]
-        }
-      ]
-    },
-    {
-      "version": "1.99.7",
-      "date": "2026-12-24",
-      "entries": [
-        {
-          "title": "Upload links for assistants and integrations, and order maximums that hold",
-          "items": [
-            "An owner's or admin's AI assistant, or an integration, can now add artwork, dielines, fonts and a SKU's pictures and PDFs. It asks Amphora for a one-time upload link and the file goes straight to it.",
-            "Portals: a product's maximum per order, and its ordering limits, now count every line of that product. Two designs of the same item, or the same kit with different picks, used to be counted separately and could go over.",
-            "A link takes one file, for the one place it was made for, within ten minutes, with the permissions of the person who asked. Every link made and used is in the audit trail."
           ]
         }
       ]
