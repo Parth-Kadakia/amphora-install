@@ -1,9 +1,23 @@
 {
-  "version": "1.99.21",
-  "image": "registry.amphoracdn.com/amphora:1.99.21",
+  "version": "1.99.22",
+  "image": "registry.amphoracdn.com/amphora:1.99.22",
   "releasedAt": "2026-12-30",
-  "notes": "Faster on phones and tablets",
+  "notes": "Stock in packs, clearer carrier alerts, tidier emails",
   "releases": [
+    {
+      "version": "1.99.22",
+      "date": "2026-12-30",
+      "entries": [
+        {
+          "title": "Stock in packs, clearer carrier alerts, tidier emails",
+          "items": [
+            "On a portal product sold by the piece or by the pack, the stock now follows the buyer's choice: 370 in stock by the piece, 74 packs in stock by the pack of 5. So do the minimum and the maximum.",
+            "When a carrier accepts your account but refuses one thing, such as tracking, the alert now names it and says how to turn it on. It's a warning, once a day. Before, it said the whole account was refused, as a critical problem.",
+            "Headings in the new-version email show in bold again, not with asterisks around them. File names in the download email too."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.99.21",
       "date": "2026-12-30",
@@ -142,23 +156,6 @@
             "After a CSV import on the Receive desk, one button prints the placards for everything it received: one 4 × 6 page per row, in the file's order.",
             "The last five files stay listed under the import, so you can print them later or again. Files received before this update are there too.",
             "Undone receipts are left out, and goods that moved on their license plate print where they are now."
-          ]
-        }
-      ]
-    },
-    {
-      "version": "1.99.12",
-      "date": "2026-12-28",
-      "entries": [
-        {
-          "title": "Products sold in packs, made clear",
-          "items": [
-            "A product sold by the pack is counted in packs on the portal: the box says 1 pack with 5 pieces under it, not 5. The price, stock, price breaks, cart, orders, emails and approvals read the same way: 2 packs (10 pieces).",
-            "A product sold by the piece no longer mentions packs, and its cart line steps by one.",
-            "On a SKU's Pricing & limits, one question replaces the pack settings: How do buyers order this? By the piece, By the pack, or Either. The line under it shows what a buyer picks and what you ship.",
-            "By the pack is now a rule everywhere buyers order: checkout, bulk checkout, the phone app, the client API and changes to a waiting order. A broken pack is refused, with the quantities that work. Orders your staff enter aren't held to it.",
-            "The SKU page warns you when stock is set to be counted in packs and buyers order by the pack too, which would make 2 mean 10. One click puts it right.",
-            "Fixed: product cards showed the price of one piece as the price of a pack."
           ]
         }
       ]
