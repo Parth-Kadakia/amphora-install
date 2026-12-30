@@ -1,9 +1,22 @@
 {
-  "version": "1.99.20",
-  "image": "registry.amphoracdn.com/amphora:1.99.20",
-  "releasedAt": "2026-12-29",
-  "notes": "Pallet labels scan as the pallet",
+  "version": "1.99.21",
+  "image": "registry.amphoracdn.com/amphora:1.99.21",
+  "releasedAt": "2026-12-30",
+  "notes": "Faster on phones and tablets",
   "releases": [
+    {
+      "version": "1.99.21",
+      "date": "2026-12-30",
+      "entries": [
+        {
+          "title": "Faster on phones and tablets",
+          "items": [
+            "In a warehouse with thousands of locations, Scan mode, Receive, Move stock, a pallet's page and a SKU's stock page open much faster on phones, tablets and scan guns, and the first scan no longer waits.",
+            "In Scan mode, From, To and Location are now boxes to scan or type into, and so is Move to location on a pallet's page. Type part of a code to see the ones that match."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.99.20",
       "date": "2026-12-29",
@@ -146,24 +159,6 @@
             "By the pack is now a rule everywhere buyers order: checkout, bulk checkout, the phone app, the client API and changes to a waiting order. A broken pack is refused, with the quantities that work. Orders your staff enter aren't held to it.",
             "The SKU page warns you when stock is set to be counted in packs and buyers order by the pack too, which would make 2 mean 10. One click puts it right.",
             "Fixed: product cards showed the price of one piece as the price of a pack."
-          ]
-        }
-      ]
-    },
-    {
-      "version": "1.99.11",
-      "date": "2026-12-28",
-      "entries": [
-        {
-          "title": "Internal orders",
-          "items": [
-            "Mark an order internal when it's for you, not the customer. Unless you choose to charge them, it has no charges and they never see it: not on their portal, reports, emails or invoice. Charge them and it's an ordinary order.",
-            "Give the day you need it in hand. Amphora works back from the carrier's travel time to the day it has to leave, and warns you when that's too tight.",
-            "Add your own Job # to an internal order, or several, now or later. It shows on the order, the orders list and the pick queue, and you can search by it. It's optional, and the customer never sees it.",
-            "Mark an order that's already placed from its page, even a shipped one, until its charges are on an issued invoice. The charges come off or go on with your choice.",
-            "Turn on Internal orders for a portal user group and your own people are asked at checkout whether the order is for you or for the customer. The customer doesn't see that group or its people, who sign in with a password rather than the customer's single sign-on.",
-            "Orders and the pick queue show an Internal badge with the day it's needed, and can show internal orders only. Reports → Internal orders adds up what you used from each customer's stock.",
-            "The SLA scorecard leaves out internal orders the customer isn't charged for."
           ]
         }
       ]
