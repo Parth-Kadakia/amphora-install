@@ -1,9 +1,25 @@
 {
-  "version": "1.99.24",
-  "image": "registry.amphoracdn.com/amphora:1.99.24",
+  "version": "1.99.25",
+  "image": "registry.amphoracdn.com/amphora:1.99.25",
   "releasedAt": "2026-12-31",
-  "notes": "Everyone's reports in one list, and checkout answers for clients",
+  "notes": "Build a report for one customer, and change carriers for many groups at once",
   "releases": [
+    {
+      "version": "1.99.25",
+      "date": "2026-12-31",
+      "entries": [
+        {
+          "title": "Build a report for one customer, and change carriers for many groups at once",
+          "items": [
+            "A customer's Carriers tab has a new part, Carriers for user groups. Pick a carrier, tick the groups and press Add, so you no longer open each group. You can take one away the same way.",
+            "A customer's SKU list shows a small picture beside each SKU that has one.",
+            "The report builder now starts with Who is it for? Pick a customer and the report shows only their records and offers only their own checkout questions. Leave it on General to cover all customers.",
+            "Either kind stays with staff until you press Save and give, right under the report. From a customer's Reports page, Build one starts a report already set to that customer.",
+            "A filter on the customer's name no longer stops a report going to them. If something else does, the message lists everything to take out at once, and staff-only fields are marked in the builder."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.99.24",
       "date": "2026-12-31",
@@ -140,21 +156,6 @@
           "items": [
             "Warehouse pages now check who is asking before anything is prepared. Before this, a specially made request could read some pages without the right role, or without signing in.",
             "Roles that open only a few pages can now set up two-factor when the install requires it for everyone."
-          ]
-        }
-      ]
-    },
-    {
-      "version": "1.99.15",
-      "date": "2026-12-29",
-      "entries": [
-        {
-          "title": "Hand over in-house orders without a tracking number",
-          "items": [
-            "Packing an in-house or pickup order now ends with one button: Handed over. Add who received it if you want a record. No rates, no tracking number.",
-            "Any internal order can be handed over this way, even one that was set to go by a carrier. A customer's order that goes by carrier still needs its tracking number.",
-            "The order, Shipments and the activity list show who received it. Customers never see the name, and their shipped email says it was handed over in person.",
-            "The pack station no longer says Manual entry / CSV when your carrier accounts are connected."
           ]
         }
       ]
