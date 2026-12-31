@@ -1,9 +1,21 @@
 {
-  "version": "1.99.22",
-  "image": "registry.amphoracdn.com/amphora:1.99.22",
+  "version": "1.99.23",
+  "image": "registry.amphoracdn.com/amphora:1.99.23",
   "releasedAt": "2026-12-30",
-  "notes": "Stock in packs, clearer carrier alerts, tidier emails",
+  "notes": "Your own words for people waiting for access",
   "releases": [
+    {
+      "version": "1.99.23",
+      "date": "2026-12-30",
+      "entries": [
+        {
+          "title": "Your own words for people waiting for access",
+          "items": [
+            "When someone signs in to a portal but isn't in a user group yet, you can now choose what they read, portal by portal. Open Design studio → Sign-in → Waiting for access and write a heading and a message, with the page live beside them. Leave them empty to keep our wording."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.99.22",
       "date": "2026-12-30",
@@ -142,20 +154,6 @@
             "Receiving → Receiving files lists every CSV or Excel file received: who, when, rows and units. Search by file name, person, receipt, SKU or customer.",
             "Open a file to see each receipt it made, where the goods are now and what's been undone. Print its placards from there or from the list.",
             "Files are now kept, so you can download the rows again as a CSV. Files received before this update are listed, but can't be downloaded."
-          ]
-        }
-      ]
-    },
-    {
-      "version": "1.99.13",
-      "date": "2026-12-28",
-      "entries": [
-        {
-          "title": "Print every placard from a receiving file",
-          "items": [
-            "After a CSV import on the Receive desk, one button prints the placards for everything it received: one 4 × 6 page per row, in the file's order.",
-            "The last five files stay listed under the import, so you can print them later or again. Files received before this update are there too.",
-            "Undone receipts are left out, and goods that moved on their license plate print where they are now."
           ]
         }
       ]
