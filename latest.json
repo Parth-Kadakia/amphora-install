@@ -1,9 +1,24 @@
 {
-  "version": "1.99.23",
-  "image": "registry.amphoracdn.com/amphora:1.99.23",
-  "releasedAt": "2026-12-30",
-  "notes": "Your own words for people waiting for access",
+  "version": "1.99.24",
+  "image": "registry.amphoracdn.com/amphora:1.99.24",
+  "releasedAt": "2026-12-31",
+  "notes": "Everyone's reports in one list, and checkout answers for clients",
   "releases": [
+    {
+      "version": "1.99.24",
+      "date": "2026-12-31",
+      "entries": [
+        {
+          "title": "Everyone's reports in one list, and checkout answers for clients",
+          "items": [
+            "Saved reports now lists every report the team has built, with who created it, when, when it last ran, and Run, CSV and Excel buttons. Before, you saw only your own. Reports on billing still show only to people who can see billing.",
+            "Managers, admins and owners can change a colleague's report, or give it to a client, while that person is away. Anyone else can save a copy.",
+            "Each question a portal asks at checkout, such as Order type, is now its own report column, and you can give it to that client. It's under Checkout questions in Build a report.",
+            "When a report can't go to a client, the message names the column as you see it and says what to do."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.99.23",
       "date": "2026-12-30",
@@ -140,20 +155,6 @@
             "Any internal order can be handed over this way, even one that was set to go by a carrier. A customer's order that goes by carrier still needs its tracking number.",
             "The order, Shipments and the activity list show who received it. Customers never see the name, and their shipped email says it was handed over in person.",
             "The pack station no longer says Manual entry / CSV when your carrier accounts are connected."
-          ]
-        }
-      ]
-    },
-    {
-      "version": "1.99.14",
-      "date": "2026-12-28",
-      "entries": [
-        {
-          "title": "Every receiving file in one place",
-          "items": [
-            "Receiving → Receiving files lists every CSV or Excel file received: who, when, rows and units. Search by file name, person, receipt, SKU or customer.",
-            "Open a file to see each receipt it made, where the goods are now and what's been undone. Print its placards from there or from the list.",
-            "Files are now kept, so you can download the rows again as a CSV. Files received before this update are listed, but can't be downloaded."
           ]
         }
       ]
